@@ -1,4 +1,4 @@
-### Wix Mobile Kickstart
+# Wix Mobile Kickstart
 
 The Mobile Kickstart course is a self-learning course that helps you learn everything you need to know before diving into writing production code in React Native. This course is part of the official onboarding plan for every new developer in the Wix Mobile Guild. 
 
