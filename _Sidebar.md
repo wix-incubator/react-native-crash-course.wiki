@@ -5,7 +5,7 @@
 ## Basics ✈️
 * [Environment setup](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Environment-setup)
 * [Node / Npm](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Node---Npm)
-* [Intro to Git & GitHub]()
+* [Intro to Git & GitHub](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Intro-to-Git-&-GitHub)
 * [JS]()
 * [React Native]()
 
