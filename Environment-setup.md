@@ -1,0 +1,4 @@
+# Environment setup
+
+## Terminal
+## Aliases
