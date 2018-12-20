@@ -3,7 +3,7 @@
 [Intro](https://github.com/wix-playground/wix-mobile-crash-course/wiki)
 
 ## Basics ✈️
-* [Environment setup]()
+* [Environment setup](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Environment-setup)
 * [Node / Npm]()
 * [Git]()
 * [JS]()
