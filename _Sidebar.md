@@ -1,9 +1,14 @@
 # Mobile Guild Knowledge Base
 
-[Intro](https://github.com/wix-private/mobile-guild-kb/search?q=&type=Wikis&utf8=%E2%9C%93)
+[Intro](https://github.com/wix-playground/wix-mobile-crash-course/wiki)
 
-# Header1 ✈️
+## Basics ✈️
 * [Welcome to the mobile guild](https://github.com/wix-private/mobile-guild-kb/wiki/Welcome-to-the-mobile-guild)
 
-# Header 2 📱
-* [Guild structure](https://github.com/wix-private/mobile-guild-kb/wiki/Guild-Structure) - TBD-Lev
+## Building Your First App 📱
+* [Intro]()
+* [It all starts with Navigation]()
+* [Adding App Logic and State Management with Remx]()
+* [Making it stunning - With react-native-ui-lib]()
+* [Adding e2e tests with Detox]()
+* [Adding Unit Tests with Jest]()
