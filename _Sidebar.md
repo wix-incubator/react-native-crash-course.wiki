@@ -11,7 +11,7 @@
 
 
 ## Building Your First App 📱
-* [Intro]()
+* [Intro](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Building-you-first-app---Intro)
 * [It all starts with Navigation]()
 * [Adding App Logic and State Management with Remx]()
 * [Making it stunning - With react-native-ui-lib]()
