@@ -3,7 +3,12 @@
 [Intro](https://github.com/wix-playground/wix-mobile-crash-course/wiki)
 
 ## Basics ✈️
-* [Welcome to the mobile guild](https://github.com/wix-private/mobile-guild-kb/wiki/Welcome-to-the-mobile-guild)
+* [Environment setup]()
+* [Node / Npm]()
+* [Git]()
+* [JS]()
+* [React Native]()
+
 
 ## Building Your First App 📱
 * [Intro]()
