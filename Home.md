@@ -3,5 +3,5 @@
 The Mobile Kickstart course is a self-learning course that helps you learn everything you need to know before diving into writing production code in React Native. This course is part of the official onboarding plan for every new developer in the Wix Mobile Guild. 
 
 The Kickstart course is divided into 2 sections:
-1. Learn the basics -- helps you untangle the environment setup, learn basics or refresh your knowledge of JS, React Native, etc.
-2. Build your first app -- this step by step guide teaches you the best practices and open source tools that we are using at Wix while building a simple app. Here is how our app will look:
+1. Learn the basics - helps you untangle the environment setup, learn basics or refresh your knowledge of JS, React Native, etc.
+2. Build your first app - this step by step guide teaches you the best practices and open source tools that we are using at Wix while building a simple app. Here is how our app will look:
