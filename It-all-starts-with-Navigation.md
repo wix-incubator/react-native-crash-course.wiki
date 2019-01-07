@@ -74,6 +74,42 @@ export function registerScreens() {
 }
 ```
 
+From our index.js file, we will call registerScreens and [initialize the app layout](https://wix.github.io/react-native-navigation/#/docs/Usage?id=registerapplaunchedlistenercallback) that we want via the setRoot command. The possibilities of the layout API are almost endless and you can compose almost any arbitrary native layout. You can check out all of the [layout types here](https://wix.github.io/react-native-navigation/#/docs/layout-types). We will start with the most simple layout which is based on one stack with one component, our PostsList screen. Here is how the index.js should look like:
+```js
+import {Navigation} from 'react-native-navigation';
+import {registerScreens} from './src/screens';
+
+registerScreens();
+
+Navigation.events().registerAppLaunchedListener(() => {
+  Navigation.setRoot({
+    root: {
+      stack: {
+        children: [
+          {
+            component: {
+              name: 'blog.PostsList',
+              options: {
+                topBar: {
+                  title: {
+                    text: 'Blog'
+                  }
+                }
+              }
+            }
+          }
+        ],
+      }
+    }
+  });
+});
+```
+
+We have set the root using one stack with the PostsList component and the top bar title provided in the Options object. You can check the complete Options object format [here](https://wix.github.io/react-native-navigation/#/docs/styling?id=options-object-format).
+
+After refreshing the app, you get the blue PostsList screen.
+All the changes described in this section are provided in this [commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/2de9761877a3fa7ed6339daae7d370979da14017).
+
 
 
 
