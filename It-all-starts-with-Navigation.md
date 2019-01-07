@@ -30,6 +30,49 @@ Now It’s time to install `react-native-navigation`. As react-native-navigation
 Make sure that your app is still running on both simulators and that you are not getting any red screens.
 
 ## Adding the Screens
+Inside `src/posts/screens` let’s create three screens (PostsList, ViewPost and AddPost). Each screen will be a very basic component that looks like this:
+```js
+import React, {Component} from 'react';
+import {View, Text, StyleSheet} from 'react-native';
+
+class PostsList extends Component {
+
+  render() {
+    return (
+      <View style={styles.container}>
+        <Text style={styles.text}>PostsList Screen</Text>
+      </View>
+    );
+  }
+}
+
+export default PostsList;
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#D3EDFF',
+  },
+  text: {
+    fontSize: 28,
+    textAlign: 'center',
+    margin: 10,
+  }
+});
+```
+
+We will create a `src/screens.js` file and [register the new screens](https://wix.github.io/react-native-navigation/#/docs/Usage?id=registercomponentscreenid-generator) that we just created. Every screen component in our app must be registered with a unique name before we are able to use it. Here is what our `screens.js` file should look like:
+```js
+import {Navigation} from 'react-native-navigation';
+ 
+export function registerScreens() {
+  Navigation.registerComponent('blog.PostsList', () => require('./posts/screens/PostsList').default);
+  Navigation.registerComponent('blog.AddPost', () => require('./posts/screens/AddPost').default);
+  Navigation.registerComponent('blog.ViewPost', () => require('./posts/screens/ViewPost').default);
+}
+```
 
 
 
