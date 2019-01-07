@@ -109,8 +109,7 @@ We have set the root using one stack with the PostsList component and the top ba
 
 After refreshing the app, you get the blue PostsList screen.
 All the changes described in this section are provided in this [commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/2de9761877a3fa7ed6339daae7d370979da14017).
-
-
+<img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/PostsList.png" align="center" >
 
 
 
