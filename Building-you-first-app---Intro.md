@@ -14,7 +14,7 @@ The code for the final project can be found [here](https://github.com/wix-playgr
 
 We will follow this workflow, step-by-step:
 
-* [Build the **app navigation**](https://github.com/wix-playground/wix-mobile-crash-course/wiki/It-all-starts-with-Navigation) (with React-native-navigation)
+* [Build the **app navigation**](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%231:-Build-the-App-Navigation-(with-react-native-navigation))(with React-native-navigation)
 * [Adding the **app business logic** and **state management**](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Adding-App-Logic-and-State-Management-with-Remx) (with Remx)
 * [**Style** the app](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Making-it-stunning---With-react-native-ui-lib) (with react-native-ui-lib)
 * [Add **e2e tests**](https://github.com/wix-playground/wix-mobile-crash-course/wiki/https:--github.com-wix-playground-wix-mobile-crash-course-wiki-Making-it-stunning---With-react-native-ui-lib) (with Detox)
