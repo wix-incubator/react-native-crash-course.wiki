@@ -1,27 +1,35 @@
 # Building you first app - Intro
 
-It’s time to build your first react-native app! 
-In this section, we will build a blog app together from scratch.
+It’s time to build your first react-native app! In this section, we will build a blog app together from scratch.
+
+## About the App
+
 The app will display a list of posts and the user will be able to add posts, view and delete them. Here is how it’s going to look:
 
 ![final app](https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/finalApp.gif)
 
+The code for the final project can be found [here](https://github.com/wix-playground/wix-mobile-crash-course). 
 
-We will do it step-by-step:
-* [Building our app navigation](https://github.com/wix-playground/wix-mobile-crash-course/wiki/) (with React-native-navigation)
-* [Adding the app business logic and state management](https://github.com/wix-playground/wix-mobile-crash-course/wiki/) (with Remx)
-* [Styling our app](https://github.com/wix-playground/wix-mobile-crash-course/wiki/) (with react-native-ui-lib)
-* [Adding e2e tests](https://github.com/wix-playground/wix-mobile-crash-course/wiki/) (with Detox)
-* [Adding unit tests](https://github.com/wix-playground/wix-mobile-crash-course/wiki/) (with Jest)
+## About this Tutorial
+
+We will follow this workflow, step-by-step:
+
+* [Build the **app navigation**](https://github.com/wix-playground/wix-mobile-crash-course/wiki/It-all-starts-with-Navigation) (with React-native-navigation)
+* [Adding the **app business logic** and **state management**](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Adding-App-Logic-and-State-Management-with-Remx) (with Remx)
+* [**Style** the app](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Making-it-stunning---With-react-native-ui-lib) (with react-native-ui-lib)
+* [Add **e2e tests**](https://github.com/wix-playground/wix-mobile-crash-course/wiki/https:--github.com-wix-playground-wix-mobile-crash-course-wiki-Making-it-stunning---With-react-native-ui-lib) (with Detox)
+* [Add **unit tests**](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Adding-Unit-Tests-with-Jest) (with Jest)
 
 
-Each section will be divided into two. 
-* **Preliminaries** - which will include links to the best resources to learn from. Please make sure not to spend too much time on those links. Feel free to skip it if you are already familiar with the subject.
-* **Hands-on part** - We will build together the app step by step applying the best practices in each step and exploring the most important features of the libraries that we are using.
+Each step is comprised of 2 parts:
 
-> Note: Each section depends on the previous one, so even if you choose to skip the theoretical part, make sure to go through the hands-on parts.
+* **Preliminaries** - includes links to the best resources to learn from. Please make sure not to spend too much time on those links. Feel free to skip it if you are already familiar with the subject.
+* **Hands-on** - we will build together the app step by step, applying the best practices in each step and exploring the most important features of the libraries that we are using.
 
-We are going to use our own simple local server that we will create (Just to make sure that we are not dependent on any external api and that we have a full REST api). But, if you feel like you want to give the app your own twist, go for it! 
+> __**Note:**__ *Each step depends on the previous one, so even if you choose to skip the theoretical "Perliminaries" part, make sure to go through the hands-on parts.*
+
+If you feel like you want to give your app your own twist, go for it! 
+
 Check out these API's that you can use:
 * [SpaceX Launches](https://github.com/r-spacex/SpaceX-API)
 * [Star Wars data](https://swapi.co/)
@@ -32,14 +40,16 @@ Check out these API's that you can use:
 * [Movie Database api](https://www.themoviedb.org/documentation/api)
 * [Reddit API](https://www.reddit.com/dev/api/)
 
+We will use our own simple local server that we will create (Just to make sure that we are not dependent on any external api and that we have a full REST api).
 
 ## Preliminaries
-Before you dive into this tutorial, you should be familiarized with the basics of React Native. We recommend going over the Environment setup and the Basics section in the [kickstart](https://github.com/wix-playground/wix-mobile-crash-course/wiki) plan before you start. 
+Before you dive into this tutorial, you should feel comfortable with the basics of JS and React.
 
-If you choose to dive straight into this section, the minimum requirement is to complete the official [React Native Getting Started guide](https://facebook.github.io/react-native/docs/getting-started.html).
+We recommend going over the Basics section in the [onboarding](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Environment-setup) plan before you start. It will help you untangle the environment setup, learn or refresh your basic knowledge of JS, React, Node, Git, etc .
 
-The final project can be found [here](https://github.com/wix-playground/wix-mobile-crash-course).
+If you choose to dive straight into this section and start building your app, the minimum requirement is to complete the official [React Native Getting Started guide](https://facebook.github.io/react-native/docs/getting-started.html) (Choose building project with Native code and not quick start), to install and build your first Hello world app and ensure that your environment setup is ready.
 
 Have fun 🚀
 
-**What's Next:** [Building our app navigation](https://github.com/wix-playground/wix-mobile-crash-course/wiki/) (with React-native-navigation) 
+## What's Next
+* [Step #1: Build the App Navigation (with react-native-navigation) ](Step #1: Build the App Navigation (with react-native-navigation)(with React-native-navigation) 
