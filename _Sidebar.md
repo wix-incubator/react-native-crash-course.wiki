@@ -13,7 +13,7 @@
 ## Building Your First App 📱
 * [Intro](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Building-you-first-app---Intro)
 * [It all starts with Navigation](https://github.com/wix-playground/wix-mobile-crash-course/wiki/It-all-starts-with-Navigation)
-* [Adding App Logic and State Management with Remx]()
+* [Adding App Logic and State Management with Remx](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Adding-App-Logic-and-State-Management-with-Remx)
 * [Making it stunning - With react-native-ui-lib]()
 * [Adding e2e tests with Detox]()
 * [Adding Unit Tests with Jest]()
