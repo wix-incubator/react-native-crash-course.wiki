@@ -134,3 +134,68 @@ When you refresh the app, you should get the blue PostsList screen:
 
 All actions described in this section are provided in this  [commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/2de9761877a3fa7ed6339daae7d370979da14017).
 
+## Pushing Your First Screen
+Now we want to enable the following behavior: when the user clicks on the text, the app pushes the ViewPost screen. Later on, it will be very easy to attach the same function to a list item instead of the text. 
+### Push a Screen into the Navigation Stack
+To push a new screen into this screen’s navigation stack, we will use [Navigation.push](https://wix.github.io/react-native-navigation/#/docs/screen-api?id=pushcomponentid-layout).This method expects to receive the current componentId which can be found in props.componentID. 
+
+So in PostsList.js create a pushViewPostScreen function and attach it to the onPress event of the Text.
+
+Here is how PostsList.js will look like:
+```js
+import React, {Component} from 'react';
+import {View, Text, StyleSheet} from 'react-native';
+import PropTypes from 'prop-types';
+import {Navigation} from 'react-native-navigation';
+
+class PostsList extends Component {
+
+  static propTypes = {
+    componentId: PropTypes.string
+  };
+
+  constructor(props) {
+    super(props);
+
+    this.pushViewPostScreen = this.pushViewPostScreen.bind(this);
+  }
+
+  pushViewPostScreen() {
+    Navigation.push(this.props.componentId, {
+      component: {
+        name: 'blog.ViewPost',
+        passProps: {
+          somePropToPass: 'Some props that we are passing'
+        },
+        options: {
+          topBar: {
+            title: {
+              text: 'Post1'
+            }
+          }
+        }
+      }
+    });
+  }
+
+  render() {
+    return (
+      <View style={styles.container}>
+        <Text style={styles.text} onPress={this.pushViewPostScreen}>PostsList Screen</Text>
+      </View>
+    );
+  }
+}
+```
+> **Note**: Two things in the code above that we didn’t cover are:
+
+> **passProps** - you can pass props to the screen that we are pushing.
+
+> **options** - You can style the navigator’s appearance and behavior by passing any [Options](https://wix.github.io/react-native-navigation/#/docs/styling?id=styling-options) object. This object can be declared in two different ways: One, you can declare the object dynamically when adding a screen to the layout hierarchy as we did in the code above. Two, you can also define the object by setting static get options() on the screen component. This declaration is static and should be done for every screen. In the next section, we will explore this option.
+
+When you refresh the app, you should now able to push the ViewPost screen by clicking the text.
+<img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/PostsList.png" align="center" >
+
+
+  
+
