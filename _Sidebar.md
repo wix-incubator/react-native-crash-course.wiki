@@ -12,7 +12,7 @@
 
 ## Building Your First App 📱
 * [Intro](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Building-you-first-app---Intro)
-* [It all starts with Navigation](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%231:-Build-the-App-Navigation-(with-react-native-navigation))
+* [Step #1: Build the App Navigation (with react-native-navigation)](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%231:-Build-the-App-Navigation-(with-react-native-navigation))
 * [Adding App Logic and State Management with Remx](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Adding-App-Logic-and-State-Management-with-Remx)
 * [Making it stunning - With react-native-ui-lib](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Making-it-stunning---With-react-native-ui-lib)
 * [Adding e2e tests with Detox](https://github.com/wix-playground/wix-mobile-crash-course/wiki/https:--github.com-wix-playground-wix-mobile-crash-course-wiki-Making-it-stunning---With-react-native-ui-lib)
