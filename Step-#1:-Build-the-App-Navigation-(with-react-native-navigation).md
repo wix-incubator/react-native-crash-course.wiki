@@ -196,6 +196,61 @@ class PostsList extends Component {
 When you refresh the app, you should now able to push the ViewPost screen by clicking the text.
 <img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/pushingTheFirstScreen.gif" align="center" height="400px">
 
+All the steps from this section can be viewed in this [commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/23c31c700a221e557a6c0e3c7742114b3a5ae54b).
+
+## Adding Buttons to the Top Bar
+On the PostsLists screen, we want to have an “Add” button that opens the AddPost screen as a modal. Buttons are part of the Options object. 
+### Add the “Add” Button (to PostList Screen)
+Declare the button in the PostsList screen statically. Top bar buttons have [multiple options for](https://wix.github.io/react-native-navigation/#/docs/topBar-buttons?id=button-options) customization, but we will declare a very simple button with a title and id.
+
+We want the component to [handle the button click](https://wix.github.io/react-native-navigation/#/docs/topBar-buttons?id=handling-button-press-events), so you will need to do 2 things:
+1. Add events().bindComponent(this)to the constructor.
+1. When a top bar button press event is triggered, the app calls the navigationButtonPressed - implement that and alert or console.log the pressed button id.
+
+Hereis how your postList.js file will look like:
+```js
+...
+
+class PostsList extends PureComponent {
+
+ constructor(props) {
+    super(props);
+
+    Navigation.events().bindComponent(this);
+ ...
+
+  static get options() {
+    return {
+      topBar: {
+        rightButtons: [
+          {
+            id: 'addPost',
+            text: 'Add'
+          }
+        ]
+      }
+    };
+  }
+
+  navigationButtonPressed({buttonId}) {
+    alert(buttonId);
+  }
+  ...
+  pushViewPostScreen() {
+  ...
+```
+
+Now you have an Add button and whenever you press it, you should get an alert with the buttonId (in our example it is addPost).
+Next, handle the press event and show the AddPost screen as a [modal](https://developer.apple.com/design/human-interface-guidelines/ios/app-architecture/modality/) with [Navigation.showModal](https://wix.github.io/react-native-navigation/#/docs/screen-api).
+
+All the steps from this section can be viewed in this [commit](https://github.com/drorbiran/react-native-simple-blog/commit/https://github.com/wix-playground/wix-mobile-crash-course/commit/5165ad5ee81e55577120e2ceb5007d4ed52dd0d0).
+
+## Add “Cancel” and “Save” Buttons (to AddPost Screen)
+In the same way you we added the AddButton, add the Cancel and Save buttons to the Top bar of the AddPost screen. Whenever Save or Cancel buttons are clicked, use [Navigation.dismissModal](https://wix.github.io/react-native-navigation/v2/#/docs/screen-api?id=dismissmodalcomponentid) to dismiss the modal and go back to the PostsList screen.
+
+<img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/addingButtons.gif" align="center" height="400px">
+
+
 
   
 
