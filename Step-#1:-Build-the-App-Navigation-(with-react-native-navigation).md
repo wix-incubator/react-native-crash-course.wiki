@@ -363,6 +363,11 @@ You’ve [registered](https://wix.github.io/react-native-navigation/#/docs/Usage
 You can view the full project in [this repository](
 https://github.com/wix-playground/wix-mobile-crash-course).
 
+***
+## What’s Next
+
+[Adding App Logic and State Management with Remx](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Adding-App-Logic-and-State-Management-with-Remx)
+
 
 
 
