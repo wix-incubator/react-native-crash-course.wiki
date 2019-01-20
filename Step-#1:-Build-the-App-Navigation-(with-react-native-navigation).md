@@ -1,8 +1,15 @@
 # Step #1: Build the App Navigation (with react-native-navigation) 
 
-Every app starts with navigation. In this section, we are going to build the skeleton of our app using [react-native-navigation](https://github.com/wix/react-native-navigation). React-native-navigation is an open source project created by wix mobile team. It is now the top open source project by Wix with almost 10k stars.  As opposed to other popular JS navigation solutions for react-native, RNN is a 100% native navigation solution with a simple cross-platform JS API. This tutorial will help you to learn the basics and feel more comfortable diving into the more complex features and API. You can view the full documentation [here](https://wix.github.io/react-native-navigation/#/).
+Every app starts with navigation. 
 
+## About react-native-navigation
+In this section, we are going to build the skeleton of our app using [react-native-navigation](https://github.com/wix/react-native-navigation). react-native-navigation (RNN) is an open source project created by the Wix mobile team. It is now the top open source project by Wix. As opposed to other popular JS navigation solutions for react-native, RNN is a 100% native navigation solution with a simple cross-platform JS API. 
+
+This tutorial will help you learn its basic functionality and feel more comfortable diving into the more complex features and API. You can view the full documentation [here](https://wix.github.io/react-native-navigation/#/).
+
+## What we’re going to do
 Here is the outline of what we are going to build in this section:
+
 ![app skelaton](https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/blogSkelaton.png)
 
 * We will create a `PostsList` screen.
@@ -11,8 +18,11 @@ Here is the outline of what we are going to build in this section:
 * From the list, we also have an option to open a modal with the `AddPost` screen.
 * From the `AddPost` screen, we can cancel or save and go back to the posts list.
 
-## Installation
-We will start with a simple react-native init project. You can follow react-native [getting started guide](https://facebook.github.io/react-native/docs/getting-started) (choose "Building projects with Native Code") to make sure that you have all dependencies installed. If this is not the first time you are creating a react-native project just go to your terminal and run:
+## Getting Started
+### Start with a simple react-native init project
+
+You can follow the react-native [getting started guide](https://facebook.github.io/react-native/docs/getting-started) to make sure that you have all dependencies installed. If this is not the first time you are creating a react-native project just go to your terminal and run:
+
 ```
 react-native init wixMobileCrashCourse
 cd wixMobileCrashCourse
@@ -22,15 +32,20 @@ To run the project you will need to run:
 react-native run-ios
 react-native run-android
 ```
-You should see your new app running on your simulators:
+You should see your new app running on your simulators
 
 <img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/react%20native%20init.png" align="center" width="80%" >
 
-Now It’s time to install `react-native-navigation`. As react-native-navigation is a native navigation library - integrating it into your app will require editing native files. Follow the installation guides in the [documentation](https://wix.github.io/react-native-navigation/#/docs/Installing).
+### Install react-native-navigation 
+As `react-native-navigation` is a native navigation library - integrating it into your app will require editing native files. Follow the installation guides in the [documentation](https://wix.github.io/react-native-navigation/#/).
+
 Make sure that your app is still running on both simulators and that you are not getting any red screens.
 
+
 ## Adding the Screens
-Inside `src/posts/screens` let’s create three screens (PostsList, ViewPost and AddPost). Each screen will be a very basic component that looks like this:
+### Create and Register Screens
+
+In `src/posts/screens` create three screens: PostsList.js, ViewPost.js and AddPost.js. Each screen should be a very basic component that looks like this:
 ```js
 import React, {Component} from 'react';
 import {View, Text, StyleSheet} from 'react-native';
@@ -63,7 +78,7 @@ const styles = StyleSheet.create({
 });
 ```
 
-We will create a `src/screens.js` file and [register the new screens](https://wix.github.io/react-native-navigation/#/docs/Usage?id=registercomponentscreenid-generator) that we just created. Every screen component in our app must be registered with a unique name before we are able to use it. Here is what our `screens.js` file should look like:
+Every screen component in your app must be registered with a unique name before you are able to use it. So create a src/screens.js file and [register the new screens](https://wix.github.io/react-native-navigation/v2/#/docs/Usage?id=registercomponentscreenid-generator) that you just created. [Here](https://gist.github.com/drorbiran/97bb093fe82ef8653e434894e5593263) is what our screens.js file should look like.
 ```js
 import {Navigation} from 'react-native-navigation';
  
@@ -104,12 +119,18 @@ Navigation.events().registerAppLaunchedListener(() => {
   });
 });
 ```
+### Initialize the App Layout 
+From your `index.js` file, call registerScreens and [initialize the app layout](https://wix.github.io/react-native-navigation/v2/#/docs/Usage?id=registerapplaunchedlistenercallback) that you want via the setRoot command. 
 
-We have set the root using one stack with the PostsList component and the top bar title provided in the Options object. You can check the complete Options object format [here](https://wix.github.io/react-native-navigation/#/docs/styling?id=options-object-format).
+> _**Note**: The possibilities of the layout API are almost endless and you can compose almost any arbitrary native layout. You can check out all of the [layout types here](https://wix.github.io/react-native-navigation/v2/#/docs/layout-types)._ 
 
-After refreshing the app, you get the blue PostsList screen.
-All the changes described in this section are provided in this [commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/2de9761877a3fa7ed6339daae7d370979da14017).
+Pick the simplest layout which is based on a single stack (a stack, support children layouts of any kind. A stack can be initialised with more than one screen, in which case the last screen will be presented at the top of the stack) with one component - our PostsList screen. [Here](https://gist.github.com/drorbiran/8f51501889cd6cb21805fd7af61eacd2) is what the index.js should look like.
+
+
+You have set the root using a single stack stack with the PostsList component AND the Top Bar title provided in the Options object. You can check the complete Options object format [here](https://wix.github.io/react-native-navigation/v2/#/docs/styling?id=options-object-format).
+
+When you refresh the app, you should get the blue PostsList screen:
 <img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/PostsList.png" align="center" >
 
-
+All actions described in this section are provided in this  [commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/2de9761877a3fa7ed6339daae7d370979da14017).
 
