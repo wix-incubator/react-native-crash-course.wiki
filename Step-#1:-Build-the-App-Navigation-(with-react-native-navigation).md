@@ -247,8 +247,108 @@ All the steps from this section can be viewed in this [commit](https://github.co
 
 ## Add “Cancel” and “Save” Buttons (to AddPost Screen)
 In the same way you we added the AddButton, add the Cancel and Save buttons to the Top bar of the AddPost screen. Whenever Save or Cancel buttons are clicked, use [Navigation.dismissModal](https://wix.github.io/react-native-navigation/v2/#/docs/screen-api?id=dismissmodalcomponentid) to dismiss the modal and go back to the PostsList screen.
+```js
+class AddPost extends PureComponent {
+
+...
+
+  static get options() {
+    return {
+      topBar: {
+        title: {
+          text: 'Add Post'
+        },
+        rightButtons: [{
+          id: 'saveBtn',
+          text: 'Save'
+        }],
+        leftButtons: [{
+          id: 'cancelBtn',
+          text: 'Cancel'
+        }]
+      }
+    };
+  }
+
+  navigationButtonPressed({buttonId}) {
+    if (buttonId === 'cancelBtn') {
+      Navigation.dismissModal(this.props.componentId);
+    } else if (buttonId === 'saveBtn') {
+      alert('saveBtn');
+    }
+  }
+
+...
+```
 
 <img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/addingButtons.gif" align="center" height="400px">
+
+All the steps from this section can be viewed in this [commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/cd2afd9d5f0a611f04c2bf316c08bb990340cd7a).
+
+### Set the Style of the “Save” Button
+But how do we set styles dynamically? Glad you asked. [Navigation.mergeOptions](https://wix.github.io/react-native-navigation/#/docs/styling?id=setting-styles-dynamically) to the rescue! You can pass any Options object in the mergeOptions method that dynamically changes a screen style. These options are merged with the existing Options object. 
+
+So this is what the AddPost screen looks like now:
+```js
+class AddPost extends Component {
+
+  static propTypes = {
+    componentId: PropTypes.string
+  };
+
+  constructor(props) {
+    super(props);
+    Navigation.events().bindComponent(this);
+  }
+
+  static get options() {
+    return {
+      topBar: {
+        title: {
+          text: 'Add Post'
+        },
+        rightButtons: [{
+          id: 'saveBtn',
+          text: 'Save'
+        }],
+        leftButtons: [{
+          id: 'cancelBtn',
+          text: 'Cancel'
+        }]
+      }
+    };
+  }
+
+  navigationButtonPressed({buttonId}) {
+    if (buttonId === 'cancelBtn') {
+      Navigation.dismissModal(this.props.componentId);
+    } else if (buttonId === 'saveBtn') {
+      alert('saveBtn');
+    }
+  }
+
+  render() {
+    return (
+      <View style={styles.container}>
+        <Text style={styles.text}>AddPost Screen</Text>
+      </View>
+    );
+  }
+}
+
+export default AddPost;
+```
+You can check this [commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/263a128914b13a4c3ed302fe7a5943b6385fdbaa).
+
+## We are Almost Done
+The app navigation skeleton is almost ready and we will leave it to you to implement the remaining buttons press events:
+Delete - use [Navigation.pop](https://wix.github.io/react-native-navigation/v2/#/docs/screen-api?id=popcomponentid) to pop the ViewPost screen from the stack and reveal the PostsList screen underneath.
+Save- Dismiss the modal in the same way the Cancel button does.
+
+Your app should now look something like this:
+<img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/navigationFinal.gif" align="center">
+
+
 
 
 
