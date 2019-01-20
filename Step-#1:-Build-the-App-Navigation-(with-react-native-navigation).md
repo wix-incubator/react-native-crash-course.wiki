@@ -346,7 +346,21 @@ Delete - use [Navigation.pop](https://wix.github.io/react-native-navigation/v2/#
 Save- Dismiss the modal in the same way the Cancel button does.
 
 Your app should now look something like this:
-<img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/navigationFinal.gif" align="center">
+<img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/navigationFinal.gif" align="center" height="600px">
+
+## Quick Recap
+Up until now:
+
+* You got to know part of [react-native-navigation](https://github.com/wix/react-native-navigation/tree/v2) API.
+You’ve [registered](https://wix.github.io/react-native-navigation/v2/#/docs/Usage?id=registercomponentscreenid-generator) the screens.
+* You’ve [initialised the app layout](https://wix.github.io/react-native-navigation/v2/#/docs/Usage?id=registerapplaunchedlistenercallback) via the setRoot command
+* You’ve pushed the screens using [Navigation.push](https://wix.github.io/react-native-navigation/v2/#/docs/screen-api?id=pushcomponentid-layout)
+* You’ve learned how to set the [Top Bar buttons](https://wix.github.io/react-native-navigation/v2/#/docs/topBar-buttons) and how to handle [navigation press events](https://wix.github.io/react-native-navigation/v2/#/docs/events?id=onnavigationbuttonpressed)
+* You’ve learned how to work with [Modals](https://wix.github.io/react-native-navigation/v2/#/docs/screen-api?id=showmodallayout-), and
+* You’ve learned how to [style the navigator](https://wix.github.io/react-native-navigation/v2/#/docs/styling) using the Options object and how to dynamically merge options.
+
+You can view the full project in [this repository](
+https://github.com/wix-playground/wix-mobile-crash-course).
 
 
 
