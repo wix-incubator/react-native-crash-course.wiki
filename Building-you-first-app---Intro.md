@@ -52,4 +52,4 @@ If you choose to dive straight into this section and start building your app, th
 Have fun 🚀
 
 ## What's Next
-* [Step #1: Build the App Navigation (with react-native-navigation) ](Step #1: Build the App Navigation (with react-native-navigation)(with React-native-navigation) 
+* [Step #1: Build the App Navigation](https://github.com/wix-playground/wix-mobile-crash-course/wiki/It-all-starts-with-Navigation)(with React-native-navigation) 
