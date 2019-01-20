@@ -1,4 +1,4 @@
-# It all starts with Navigation (React Native Navigation)
+# Step #1: Build the App Navigation (with react-native-navigation) 
 
 Every app starts with navigation. In this section, we are going to build the skeleton of our app using [react-native-navigation](https://github.com/wix/react-native-navigation). React-native-navigation is an open source project created by wix mobile team. It is now the top open source project by Wix with almost 10k stars.  As opposed to other popular JS navigation solutions for react-native, RNN is a 100% native navigation solution with a simple cross-platform JS API. This tutorial will help you to learn the basics and feel more comfortable diving into the more complex features and API. You can view the full documentation [here](https://wix.github.io/react-native-navigation/#/).
 
