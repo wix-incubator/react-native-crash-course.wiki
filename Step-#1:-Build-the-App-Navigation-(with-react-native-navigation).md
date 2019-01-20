@@ -346,6 +346,7 @@ Delete - use [Navigation.pop](https://wix.github.io/react-native-navigation/v2/#
 Save- Dismiss the modal in the same way the Cancel button does.
 
 Your app should now look something like this:
+
 <img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/navigationFinal.gif" align="center" height="600px">
 
 ## Quick Recap
