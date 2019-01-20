@@ -194,7 +194,7 @@ class PostsList extends Component {
 > **options** - You can style the navigator’s appearance and behavior by passing any [Options](https://wix.github.io/react-native-navigation/#/docs/styling?id=styling-options) object. This object can be declared in two different ways: One, you can declare the object dynamically when adding a screen to the layout hierarchy as we did in the code above. Two, you can also define the object by setting static get options() on the screen component. This declaration is static and should be done for every screen. In the next section, we will explore this option.
 
 When you refresh the app, you should now able to push the ViewPost screen by clicking the text.
-<img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/PostsList.png" align="center" >
+<img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/pushingTheFirstScreen.gif" align="center" >
 
 
   
