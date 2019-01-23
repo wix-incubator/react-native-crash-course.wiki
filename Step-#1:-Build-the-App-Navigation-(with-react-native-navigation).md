@@ -1,5 +1,3 @@
-*<< [Build Your First App](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Building-you-first-app---Intro)*
-
 Every app starts with navigation. 
 
 ## About react-native-navigation
