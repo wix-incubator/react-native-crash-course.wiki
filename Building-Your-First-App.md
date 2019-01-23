@@ -1,6 +1,4 @@
-# Building you first app - Intro
-
-It’s time to build your first react-native app! In this section, we will build a blog app together from scratch.
+It’s time to build your first React Native app! In this section, we will build a blog app together from scratch.
 
 ## About the App
 
@@ -14,11 +12,11 @@ The code for the final project can be found [here](https://github.com/wix-playgr
 
 We will follow this workflow, step-by-step:
 
-* [Build the **app navigation**](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%231:-Build-the-App-Navigation-(with-react-native-navigation))(with React-native-navigation)
-* [Adding the **app business logic** and **state management**](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Adding-App-Logic-and-State-Management-with-Remx) (with Remx)
-* [**Style** the app](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Making-it-stunning---With-react-native-ui-lib) (with react-native-ui-lib)
-* [Add **e2e tests**](https://github.com/wix-playground/wix-mobile-crash-course/wiki/https:--github.com-wix-playground-wix-mobile-crash-course-wiki-Making-it-stunning---With-react-native-ui-lib) (with Detox)
-* [Add **unit tests**](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Adding-Unit-Tests-with-Jest) (with Jest)
+1. [Build the **app navigation**](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%231:-Build-the-App-Navigation-(with-react-native-navigation))(with React-native-navigation)
+2. [Adding the **app business logic** and **state management**](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Adding-App-Logic-and-State-Management-with-Remx) (with Remx)
+3. [**Style** the app](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Making-it-stunning---With-react-native-ui-lib) (with react-native-ui-lib)
+4. [Add **e2e tests**](https://github.com/wix-playground/wix-mobile-crash-course/wiki/https:--github.com-wix-playground-wix-mobile-crash-course-wiki-Making-it-stunning---With-react-native-ui-lib) (with Detox)
+5. [Add **unit tests**](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Adding-Unit-Tests-with-Jest) (with Jest)
 
 
 Each step is comprised of 2 parts:
@@ -28,9 +26,7 @@ Each step is comprised of 2 parts:
 
 > __**Note:**__ *Each step depends on the previous one, so even if you choose to skip the theoretical "Perliminaries" part, make sure to go through the hands-on parts.*
 
-If you feel like you want to give your app your own twist, go for it! 
-
-Check out these API's that you can use:
+If you feel like you want to give your app your own twist, go for it! Check out these API's that you can use:
 * [SpaceX Launches](https://github.com/r-spacex/SpaceX-API)
 * [Star Wars data](https://swapi.co/)
 * [Weather API](https://www.metaweather.com/api/)  or [Open weather map](http://openweathermap.org/current) 
@@ -52,4 +48,4 @@ If you choose to dive straight into this section and start building your app, th
 Have fun 🚀
 
 ## What's Next
-* [Step #1: Build the App Navigation](https://github.com/wix-playground/wix-mobile-crash-course/wiki/It-all-starts-with-Navigation)(with React-native-navigation) 
+[Step #1: Build the App Navigation (with React-native-navigation)](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%231:-Build-the-App-Navigation-(with-react-native-navigation)) 
