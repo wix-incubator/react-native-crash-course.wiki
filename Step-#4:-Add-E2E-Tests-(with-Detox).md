@@ -82,7 +82,7 @@ A mock E2E test is predictable and stable and will just keep working because the
 
 Looking at the Pros and Cons:
 
-|     | Pros | Const |
+|     | Pros | Cons |
 | ---------------- | ---------------- | ---------------- |
 | Production E2E     | Real User Experience <br> Easy to setup <br> Easy to write <br> High Confidence    | Flaky <br> SLow <br> Hard to maintain    |
 | Mock E2E     | Closer to Code <br> Stable <br> Easy to maintain    | Hard to setup <br> Hard to write    |
