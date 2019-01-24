@@ -190,6 +190,15 @@ In this section, we used react-native-ui-lib to redesign our app. We talked abou
 
 Bear in mind that we only used a very small portion of what this powerful library gives us, but I hope that now you will feel more familiar with the library and it’s docs and could explore the features that it offers on your own. Take your time and play with it a little bit and try to give the app your own look.
 
+-----
+
+##What’s Next
+
+We built an entire app without any Tests!!! Don’t tell uncle bob and let’s add some tests ASAP
+
+* [Add E2E Tests (with Detox)]()
+
+
 
 
 
