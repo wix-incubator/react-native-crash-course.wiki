@@ -16,4 +16,4 @@
 * [Step #2: Add the App Logic and State Management (with Remx)](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%232:-Add-the-App-Logic-and-State-Management-(with-Remx))
 * [Step #3: Style the app (with react native ui lib)](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%233:-Style-the-app-(with-react-native-ui-lib))
 * [Step #4: Add E2E tests (with Detox)](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%234:-Add-E2E-Tests-(with-Detox))
-* [Add unit test (with Jest](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%235:-Add-Unit-Tests-(with-Jest))
+* [Add unit tests (with Jest](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%235:-Add-Unit-Tests-(with-Jest))
