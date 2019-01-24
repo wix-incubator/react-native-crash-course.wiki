@@ -296,6 +296,46 @@ onSavePressed() {
 
 All actions described in this section are provided in this [commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/d88307d9b0eb8084957e8c571e8d3427e60853a5).
 
+## Displaying the Post commit
+
+It’s time to spend some time on our posts list and ViewPost screen. We will use react-native FlatList to create a list of our posts, and we will pass the post to the ViewPost screen.
+
+```js
+...
+pushViewPostScreen(post) {
+    Navigation.push(this.props.componentId, {
+      component: {
+        name: 'blog.ViewPost',
+        passProps: {
+          somePropToPass: 'Some props that we are passing'
+          post
+        },
+        options: {
+          topBar: {
+   ...
+   renderItem = ({item}) => (
+    <Text onPress={() => this.pushViewPostScreen(item)}>
+      {item.title}
+    </Text>);
+   ...       
+   render() {
+    return (
+      <View style={styles.container}>
+        <Text style={styles.text} onPress={this.pushViewPostScreen}>PostsList Screen</Text>
+        <Text>{JSON.stringify(this.props.posts)}</Text>
+        <Text style={styles.text}>PostsList Screen</Text>
+        <FlatList
+          data={this.props.posts}
+          keyExtractor={item => item.id}
+          renderItem={this.renderItem}
+        />
+      </View>
+    ...
+```
+
+We will use the post and display it on the ViewPost screen.
+
+All actions described in this section are provided in this [commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/1cfffd6be2cb7255d6bb2d86f1b342cf47bdf46a?diff=unified).
 
 
 
