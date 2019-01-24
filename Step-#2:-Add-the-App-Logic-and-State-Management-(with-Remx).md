@@ -127,6 +127,59 @@ export function fetchPosts() {
 }
 ```
 
+## Connecting the Posts List Screen
+
+Now we can connect the PostsList screen to display the posts from our store using `remx.connect` method.
+`remx.connect(mapStateToProps)(MyComponent)` connects a react component to the state. This function can optionally take a mapStateToProps function, for mapping the state into props.
+If you are used to redux you can keep working with a mapStateToProps but it’s important to understand that you can also just import the store and call the getters straight from your component.
+
+* In componentDidMount, we will use the fetchPosts action that we just created.
+* We will create a mapStateToProps function that will use the getter that we created to get the posts. (We can also avoid using mapStateToProps and just call the getter when we need)
+* We will connect our component to our mapStateToProps function.
+* In the render function, we will add another Text component that will display our posts as raw data (Don’t worry we will convert it to a list really soon)
+
+Here is how our PostList.js should look:
+```js
+...
+import {connect} from 'remx';
+import {postsStore} from '../posts.store';
+import * as postsActions from '../posts.actions';
+
+class PostsList extends Component {
+
+  static propTypes = {
+    componentId: PropTypes.string,
+    posts: PropTypes.array
+  };
+
+ ...
+
+  componentDidMount() {
+    postsActions.fetchPosts();
+  }
+
+  ...
+
+  render() {
+    return (
+      <View style={styles.container}>
+        <Text style={styles.text} onPress={this.pushViewPostScreen}>PostsList Screen</Text>
+        <Text>{JSON.stringify(this.props.posts)}</Text>
+      </View>
+    );
+  }
+}
+
+function mapStateToProps() {
+  return {
+    posts: postsStore.getPosts()
+  };
+}
+
+export default connect(mapStateToProps)(PostsList);
+```
+
+
 
 
 
