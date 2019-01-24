@@ -54,10 +54,14 @@ Write the following tests in your app:
 A couple of suggestion when writing your tests:
 A good test should be readable to everyone and not only for developers. Try to create a driver which will make your test look like a simple user flow.
 Try splitting your tests into [Given When Then](https://solidsoft.wordpress.com/2017/05/16/importance-of-given-when-then-in-unit-tests-and-tdd/) sections.
-You can use your mac “Accessibility inspector” to [inspect your app testIDs](https://wix.slack.com/archives/C0L5Z2ACC/p1536240791000100). On the top left corner choose the simulator as the source > Click on the target icon > point out on any component to view it’s testID. 
+You can use your mac “Accessibility inspector” to [inspect your app testIDs](https://www.youtube.com/watch?v=EkG5_kWkqwE&t=250s). On the top left corner choose the simulator as the source > Click on the target icon > point out on any component to view it’s testID. 
 Make sure that your hardware keyboard is not connected with your simulator (cmd+shift+k) it often fails tests because the simulator doesn’t open the simulator keyboard.
 
-If you need any hints, you can check the final e2e test file here.
+If you need any hints, you can check the final e2e test file [here](https://github.com/wix-playground/wix-mobile-crash-course/blob/master/e2e/firstTest.spec.js).
+
+<img src"https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/e2e.gif" />
+
+
 
 
 
