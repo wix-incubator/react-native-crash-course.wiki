@@ -133,6 +133,12 @@ Currently, all of our server calls are located at our `posts.actions.js` file. T
 
 This is how our [`posts.actions.js`](https://github.com/wix-playground/wix-mobile-crash-course/blob/master/src/posts/posts.actions.js) and [`api.js`](https://github.com/wix-playground/wix-mobile-crash-course/blob/master/src/api.js) files should look like.
 
+## Overriding the api file
+
+We will now create an `api.e2e.js` file. Whenever we will run `npm run start-e2e` it will override the original `api.js` file. In our `api.e2e` file, we will mock all of our function to use a simple array with mock posts instead of actually fetching/posting to the server. In addition, we will add a `reset` function that will be used after every test to reset the data to an initial state. Our `api.e2e.js` file should look like [this](https://github.com/wix-playground/wix-mobile-crash-course/blob/master/src/api.e2e.js).
+
+
+
 
 
 
