@@ -1,1 +1,14 @@
-> Note: **WIP**: https://docs.google.com/document/d/1S5m-0Zm7693pNm6Cy8K4LGFdC3mVDn83bRQAFyAl3OY/edit?ts=5c3f5df6#heading=h.rghn7moznibr
+Automated testing frees us from the need of manually testing our code each time, a task that becomes virtually impossible as the code-base grows. High velocity native mobile development requires us to adopt continuous integration workflows, which means our reliance on manual QA has to drop significantly.
+
+The most difficult part of automated testing on mobile, is the tip of the testing pyramid - E2E. The core problem with E2E tests is flakiness - tests are usually not deterministic. We believe the only way to tackle flakiness head on is by moving from black box testing to gray box testing. That's where Detox comes into play.
+
+[Detox](https://github.com/wix/detox) is our in house open source Gray box end-to-end testing and automation library for mobile apps. Detox tests your mobile app while it's running in a real device/simulator, interacting with it just like a real user.
+ 
+Before we dive into writing tests for our app, make sure to go over the preliminaries.
+
+## Preliminaries
+
+1. Watch this video: [Gray Box End to End Testing Framework For Mobile Apps - Rotem Mizrachi](https://youtu.be/kPXbCQpoBAA) (57 min)
+2. Detox uses Matchers to find UI elements in your app, Actions to emulate user interaction with those elements and Expectations to verify values on those elements. Read the following section from Detox docs: [Matchers](https://github.com/wix/Detox/blob/master/docs/APIRef.Matchers.md), [Actions](https://github.com/wix/Detox/blob/master/docs/APIRef.ActionsOnElement.md), [Expectations](https://github.com/wix/Detox/blob/master/docs/APIRef.Expect.md). (15 min)
+3. Read the following tutorial: [How to Test your React Native App Like a Real User by Elad Bogomolny](https://medium.com/@bogomolnyelad/how-to-test-your-react-native-app-like-a-real-user-ecfc72e9b6bc). 
+
