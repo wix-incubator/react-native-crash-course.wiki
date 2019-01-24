@@ -179,7 +179,14 @@ function mapStateToProps() {
 export default connect(mapStateToProps)(PostsList);
 ```
 
+After refreshing the app we should see the posts raw data:
 
+<img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/wiringRemx.png" align="center" height="600px">
 
+All of the changes above can be found on this [commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/04e82c8e8e759951b8bf7f132af05ad45edf2c77).
+
+## Creating our own local server in 30 sec
+
+Let’s spend some time on creating our own local REST api that we will be able to use. It will take us only 30 sec using [Json-server](https://github.com/typicode/json-server). 
 
 
