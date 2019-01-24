@@ -192,11 +192,11 @@ Bear in mind that we only used a very small portion of what this powerful librar
 
 -----
 
-##What’s Next
+## What’s Next
 
 We built an entire app without any Tests!!! Don’t tell uncle bob and let’s add some tests ASAP
 
-* [Add E2E Tests (with Detox)]()
+* [Step #4: Add E2E Tests (with Detox)](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%234:-Add-E2E-Tests-(with-Detox))
 
 
 
