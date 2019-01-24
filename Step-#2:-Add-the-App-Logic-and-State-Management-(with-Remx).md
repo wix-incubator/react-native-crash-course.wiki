@@ -377,7 +377,13 @@ So what have we learned in this tutorial?
 Feel like you want to some challenge? Try implementing the following feature: From the PostView screen add an Edit button which will open a modal in which you will be able to edit posts. Think about the following questions before you start:
 1. Should the EditPost screen be a pushed screen or a modal?
 2. When you will update the post, would the PostList screen will be re-rendered and updated? Why? 
-3. Would the ViewPost screen will be re-rendered and updated? Why? What do we need to do for it to work? 
+3. Would the ViewPost screen will be re-rendered and updated? Why? What do we need to do for it to work?
+
+-----
+
+## What’s Next
+* [Making our app stunning using react-native-ui-lib](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-3:-Style-the-app-(With-react-native-ui-lib))
+
 
 
 
