@@ -1,9 +1,20 @@
-# React Native
-
->**WIP**: https://docs.google.com/document/d/1S5m-0Zm7693pNm6Cy8K4LGFdC3mVDn83bRQAFyAl3OY/edit?ts=5c3f5df6#heading=h.pgijj2o2vn8p
-
-> You can also check out wix-fed-training-kit: https://docs.google.com/document/d/1S5m-0Zm7693pNm6Cy8K4LGFdC3mVDn83bRQAFyAl3OY/edit?ts=5c3f5df6#heading=h.pgijj2o2vn8p
-
 ## React
+* [Why and What](https://reactjs.org/blog/2013/06/05/why-react.html)
+* [Main Concepts](https://reactjs.org/docs/hello-world.html)
+* [Tutorial](https://reactjs.org/tutorial/tutorial.html#before-we-start-the-tutorial)
 
-## Advances React
+## Advanced React
+* [Higher Order component](https://reactjs.org/docs/higher-order-components.html)
+* [Virtual Dom](https://reactjs.org/docs/faq-internals.html#what-is-the-virtual-dom)
+* [Reconciliation](https://reactjs.org/docs/reconciliation.html)
+* [Quiz](https://goo.gl/forms/patln8QNQAXrpzh93)
+
+## React Native
+
+Please make sure to read all the below material and perform the coding exercises along the documentation. 
+
+* [The Basics](https://facebook.github.io/react-native/docs/getting-started) (the entire section) -  Choose building project with native code
+* [Basic Components](https://facebook.github.io/react-native/docs/components-and-apis)
+* [Animation](https://facebook.github.io/react-native/docs/animations)
+* [JS Enviorement](https://facebook.github.io/react-native/docs/javascript-environment)
+* [Debugging](https://facebook.github.io/react-native/docs/debugging)
