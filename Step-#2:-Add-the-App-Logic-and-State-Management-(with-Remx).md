@@ -187,6 +187,41 @@ All of the changes above can be found on this [commit](https://github.com/wix-pl
 
 ## Creating our own local server in 30 sec
 
-Let’s spend some time on creating our own local REST api that we will be able to use. It will take us only 30 sec using [Json-server](https://github.com/typicode/json-server). 
+Let’s spend some time on creating our own local REST api that we will be able to use. It will take us only 30 sec using [Json-server](https://github.com/typicode/json-server).
+
+To install JSON Server run
+
+`npm install -g json-server`
+
+Create a db.json file on the root folder with some initial posts data for example:
+
+```js
+{
+  "posts": [
+    {
+      "id": 1,
+      "title": "Post 1",
+      "author": "Post 1 text",
+      "img": "https://picsum.photos/200/200/?image=1"
+    },
+    {
+      "id": 2,
+      "title": "Post 2",
+      "author": "Post 2 text",
+      "img": "https://picsum.photos/200/200/?image=2"
+    }
+  ]
+}
+```
+
+We will add to our package json a script that will run our JSON server:
+
+`"fake-server": "json-server --watch db.json"`
+
+Run the fake server
+
+`npm run fake-server`
+
+That is it, we now have our own REST api server, if you will go to http://localhost:3000/posts/1, you'll get our posts.
 
 
