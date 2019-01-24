@@ -1,1 +1,1 @@
-> **WIP**: https://docs.google.com/document/d/1S5m-0Zm7693pNm6Cy8K4LGFdC3mVDn83bRQAFyAl3OY/edit?ts=5c3f5df6#heading=h.agwyeaxbxc2o
+> > Previous: [Step #2: Add the App Logic and State Management (with Remx)](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%232:-Add-the-App-Logic-and-State-Management-(with-Remx))
