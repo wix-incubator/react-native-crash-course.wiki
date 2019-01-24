@@ -2,12 +2,12 @@ Javascript, Android, iOS - each with its own IDE's and tools, so there's lot's o
 In this article, we gathered everything that you will need for developing apps with react-native and all of the recommended tools that we are using at Wix Mobile Guild:
 
 * [Terminal](#terminal)
-* Aliases
-* Git
-* React Native Environment
-  * IDE
-  * Test Runner
-  * Debugger
+* [Aliases](#Aliases)
+* [Git](#Git)
+* [React Native Environment](#react-native-Environment)
+  * [IDE](#ide)
+  * [Test Runner](#test-runner)
+  * [Debugger](#debugger)
 * iOS / Android
   * Xcode
   * Android Studio
@@ -48,5 +48,83 @@ Aliases are an abbreviations to commands. We use them very often and it’s high
 ### Recommended Aliases that you can add
 
 To get even more productive, you are welcome to read the  [React Native Developers - Save your Time with these 24 Terminal Tricks](https://medium.com/@RanGreenberg/react-native-developers-save-your-time-with-these-24-terminal-tricks-10dc24f98e19) blog post and add the aliases that you like.
+
+## Git
+
+Git is our major tool to work together. We use it all day every day. 
+
+Some developers use Git via command line, some use it via 3rd party apps like Source Tree or GitHub client.
+
+Install [SourceTree](https://www.sourcetreeapp.com/)
+
+## React Native Environment
+
+We are developing for mobile but we actually use JavaScript environment setup. Which means that we can choose our editor, debugger and test runner. The platform does not choose that for us anymore.
+
+### IDE
+
+Most common code IDEs react-native developers using are:
+
+* [WebStorm](https://www.jetbrains.com/webstorm/)
+* [Visual Studio Code](https://code.visualstudio.com/)
+
+No matter which editor you select, make sure to install recommended plugins for react-native development:
+
+* [WebStorm react-native plugins example list](http://bfy.tw/L3ae) 🙃
+* [VSCode react-native plugins example list](https://medium.com/react-native-training/vscode-for-react-native-526ec4a368ce)
+
+### Test Runner
+
+We do write tests here at Wix, and many of them :)
+
+We want to make our life easy and comfortable, so we need a tool to run our unit tests automatically.
+
+We can run automated tests using the following tools:
+
+* [Wallaby](https://wallabyjs.com/) - Integrated Continuous Testing Tool for JavaScript. This tool has plugins for almost every IDE (see [list](https://wallabyjs.com/download/)).
+* [Jest watch](https://jestjs.io/docs/en/cli.html#running-from-the-command-line)
+
+`jest --watch #runs jest -o by default`
+
+`jest --watchAll #runs all tests`
+
+### Debugger
+
+As mentioned before, we’re in JS environment, so we can’t use the Xcode or Android Studio debuggers, that fit only for native development.
+
+To understand more about debugging, please read [React Native debugging best practices](https://facebook.github.io/react-native/docs/debugging).
+
+We have 2 commons debuggers:
+* [Chrome dev tools with react-native extension](https://facebook.github.io/react-native/docs/debugging#chrome-developer-tools)
+* [recommended] [React native debugger](https://github.com/jhen0409/react-native-debugger) - Mac app with an open source that is well maintained. It provides all the features that come with chrome dev tools and many more, like ability to inspect network requests easily.
+* [Reactatron](https://github.com/infinitered/reactotron) - A desktop app for inspecting your React JS and React Native projects. May run on macOS, Linux, and Windows.
+
+
+> _**Notice:** When we are running our module example project on simulator via command like ( npm run start-ios) you’ll see this as a result:
+`tail -F $HOME/Library/Developer/CoreSimulator/Devices/6137B0EF-8206-4DFD-B01D-26E1714C827B/data/tmp/one-app-engine.last_lau	nch_app_log.{out,err}`
+Copy this command to another terminal screen/tab and you’ll be able to see the iPhone simulator log._
+
+## iOS / Android
+
+React native is a framework that is built on top of the native environment.
+In order to run the application in mobile device we need to have iOS and Android native environment. 
+
+### iOS
+Xcode is a must when you want to run iOS application.
+Download and Install [Xcode](https://developer.apple.com/xcode/).
+
+### Android
+Download and install [Android studio](https://developer.android.com/studio/install).
+
+
+
+
+
+
+
+
+
+
+
 
 
