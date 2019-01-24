@@ -1,3 +1,5 @@
+> > Previous: [Step #3: Style the app (with react native ui lib)](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%233:-Style-the-app-(with-react-native-ui-lib))
+
 Automated testing frees us from the need of manually testing our code each time, a task that becomes virtually impossible as the code-base grows. High velocity native mobile development requires us to adopt continuous integration workflows, which means our reliance on manual QA has to drop significantly.
 
 The most difficult part of automated testing on mobile, is the tip of the testing pyramid - E2E. The core problem with E2E tests is flakiness - tests are usually not deterministic. We believe the only way to tackle flakiness head on is by moving from black box testing to gray box testing. That's where Detox comes into play.
@@ -133,9 +135,33 @@ Currently, all of our server calls are located at our `posts.actions.js` file. T
 
 This is how our [`posts.actions.js`](https://github.com/wix-playground/wix-mobile-crash-course/blob/master/src/posts/posts.actions.js) and [`api.js`](https://github.com/wix-playground/wix-mobile-crash-course/blob/master/src/api.js) files should look like.
 
-## Overriding the api file
+### Overriding the api file
 
 We will now create an `api.e2e.js` file. Whenever we will run `npm run start-e2e` it will override the original `api.js` file. In our `api.e2e` file, we will mock all of our function to use a simple array with mock posts instead of actually fetching/posting to the server. In addition, we will add a `reset` function that will be used after every test to reset the data to an initial state. Our `api.e2e.js` file should look like [this](https://github.com/wix-playground/wix-mobile-crash-course/blob/master/src/api.e2e.js).
+
+### Refactoring our tests 
+In our tests, we will need to use the reset function that we just created after every test. In addition, we will need to do a small refactor for the post id’s that we are using in the test, to fit our new mock server logic. Our tests should look like [this](https://github.com/wix-playground/wix-mobile-crash-course/blob/master/e2e/firstTest.spec.js).
+
+Now that we will run our e2e tests they will be rock solid and won't be dependent on any server.
+
+All the steps from this section can be viewed in this [commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/73fcb3ea893f32f765ddb66d0336717db05afb55).
+
+## Quick Recap
+
+Up until now:
+
+* You got to know part of [Detox](https://github.com/wix/Detox) API and how to [install it in your project](https://github.com/wix/Detox/blob/master/docs/Introduction.GettingStarted.md.)
+* We’ve written e2e tests for the main flows in the app.
+* We’ve refactored our test to use [mock data](https://github.com/wix/Detox/blob/master/docs/Guide.Mocking.md#mocking)
+
+-----
+## What's Next
+
+* [Step #5: Add Unit Tests (with Jest)](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%235:-Add-Unit-Tests-(with-Jest))
+
+
+
+
 
 
 
