@@ -10,5 +10,36 @@ Before we dive into writing tests for our app, make sure to go over the prelimin
 
 1. Watch this video: [Gray Box End to End Testing Framework For Mobile Apps - Rotem Mizrachi](https://youtu.be/kPXbCQpoBAA) (57 min)
 2. Detox uses Matchers to find UI elements in your app, Actions to emulate user interaction with those elements and Expectations to verify values on those elements. Read the following section from Detox docs: [Matchers](https://github.com/wix/Detox/blob/master/docs/APIRef.Matchers.md), [Actions](https://github.com/wix/Detox/blob/master/docs/APIRef.ActionsOnElement.md), [Expectations](https://github.com/wix/Detox/blob/master/docs/APIRef.Expect.md). (15 min)
-3. Read the following tutorial: [How to Test your React Native App Like a Real User by Elad Bogomolny](https://medium.com/@bogomolnyelad/how-to-test-your-react-native-app-like-a-real-user-ecfc72e9b6bc). 
+3. Read the following tutorial: [How to Test your React Native App Like a Real User by Elad Bogomolny](https://medium.com/@bogomolnyelad/how-to-test-your-react-native-app-like-a-real-user-ecfc72e9b6bc).
+
+## Installation
+
+Follow Detox Getting Started guide and add Detox to your project. We recommend using mocha and not Jest as your test runner for detox.
+
+You should now have your first 3 failing tests. Congrats!
+
+
+## Writing our first test
+
+The first green test that we will write is a simple test that will check if we are rendering the posts list.
+The best practice is to use the testID prop for this purpose. This means we'll modify the app code and add this prop to our posts list:
+
+```js
+<FlatList
+        data={this.props.posts}
+        testID="posts-list"
+        keyExtractor={item => `{key-${item.id}`}
+        renderItem={this.renderItem}
+/>
+```
+
+In the test we will match the posts list and set the expectation:
+
+```js
+it('should display the posts list on app launch', async () => {
+    await expect(element(by.id('posts-list'))).toBeVisible();
+});
+```
+
+
 
