@@ -106,6 +106,32 @@ A couple of hints:
 * How do we mock our api file? Check out `mockResolvedValue` in Jest Api.
 * If you are having any trouble, you can take a look at the final tests in [here](https://github.com/wix-playground/wix-mobile-crash-course/blob/master/src/posts/posts.actions.test.js)
 
+## Refactoring AddPost.js 
+
+Your next task is to refactor `AddPost.js` and extract both `onChangeTitle` and `onChangeText` into a separate `AddPost.presenter.js` file. Try to do it TDD style. 
+
+You can use this as your starting point:
+
+```js
+describe('AddPost presenter', () => {
+
+ beforeEach(() => {
+   Presenter = require('./AddPost.presenter');
+ });
+
+ it('should enable the save button if title is not blank', () => {});
+ it('should not enable the save button if title is blank', () => {});
+ it('should dismiss the modal when clicking on save', () => {});
+ it('should call add post action when clicking on save', () => {});
+});
+```
+
+Try to get the feeling of how it’s like to refactor your code when you have both e2e tests and unit tests that are protecting you from breaking something in our code.
+
+A couple of hints:
+* Use jest.mock to mock `react-native-navigation`
+* Use jest.mock to mock `posts.actions`
+* If you are having any trouble, you can take a look at the final tests in [here](https://github.com/wix-playground/wix-mobile-crash-course/blob/master/src/posts/screens/AddPost.presenter.test.js)
 
 
 
