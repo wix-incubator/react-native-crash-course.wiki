@@ -13,7 +13,7 @@ Wix App, for example, is using a private ui-lib library - wix-react-native-ui-li
 1. Read this article about layout modifiers: [Easy Layouting with React Native](https://medium.com/the-react-native-log/easy-layouting-with-react-native-b96c4c6fae7) (10 min)
 1. Make sure to save [react-native-ui-lib docs](https://z448401921.github.io/react-native-ui-lib/uilib-docs/public/docs/) in your bookmarks.
 
-# Installation
+## Installation
 
 `npm install --save react-native-ui-lib`
 
@@ -104,6 +104,30 @@ The [Button](https://z448401921.github.io/react-native-ui-lib/uilib-docs/public/
 Here is how our button will look now:
 
 <img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/deleteButton.png" align="center" height="600px">
+
+## Refactoring our Text Inputs
+
+Let’s also use the ui-lib TextInput component to achieve a floating placeholder for the title and to open a modal for writing the post text. A good way to work with the ui-lib is to check out the example project, find out what you need and go to the code sample from the docs ([bottom of the page](https://z448401921.github.io/react-native-ui-lib/uilib-docs/public/docs/TextInput/)). Here is how our TextInputs should look like (don’t forget to import them from the ui-lib):
+
+```js
+<TextInput
+     text70
+     containerStyle={{marginBottom: 12}}
+     floatingPlaceholder
+     placeholder="Add a Catchy Title"
+     onChangeText={this.onChangeTitle}
+     floatOnFocus
+ />
+<TextInput
+      text70
+      floatingPlaceholder
+      placeholder="This is the beginning of a great post"
+      onChangeText={this.onChangeText}
+      Expandable
+/>
+```
+
+<img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/textInputs.gif" align="center" height="600px">
 
 ## Refactoring the Posts List
 
