@@ -253,6 +253,52 @@ That’s it, we have our remx store and our own fake server and we can continue 
 
 ## Adding Post
 
+We will start by adding our setter in our posts store:
+
+```js
+addPost(post) {
+    state.posts = [...state.posts, post];
+}
+```
+
+Normally, a Javascript array's contents are modified using mutative functions like push, unshift, and splice. In our case, react-native FlatList is a pure component so we can’t mutate the state directly. Here is a good link to learn more about [Immutable Update Patterns](https://redux.js.org/recipes/structuringreducers/immutableupdatepatterns). Another option will be to use [FlatList](http://extraData) extraData prop.
+
+We will add our new action:
+
+```js
+export async function addPost(post) {
+  const response = await fetch('http://localhost:3000/posts', {
+    method: 'POST',
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(post),
+  });
+  const postToAdd = await response.json();
+  postsStore.addPost(postToAdd);
+}
+```
+
+And we will use our addPost action on save pressed:
+
+```js
+onSavePressed() {
+    Navigation.dismissModal(this.props.componentId);
+    const randomImageNumber = Math.floor((Math.random() * 500) + 1);
+    postsActions.addPost({
+      title: this.state.title,
+      text: this.state.text,
+      img: `https://picsum.photos/200/200/?image=${randomImageNumber}`
+    });
+  }
+```
+
+All actions described in this section are provided in this [commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/d88307d9b0eb8084957e8c571e8d3427e60853a5).
+
+
+
+
 
 
 
