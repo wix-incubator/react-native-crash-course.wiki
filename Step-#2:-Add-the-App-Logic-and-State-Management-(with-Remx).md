@@ -97,5 +97,36 @@ export const postsStore = {
 };
 ```
 
+## Creating our first action
+
+Actions are where we put our imperative business logic, and so we call them by simply invoking them (with arguments if needed). Actions can be asynchronous, and shouldn't return anything (to enforce uni-directional data flow). We don't need any dispatching function because our stores are just plain old JS objects (that we tested separately). So although not a part of the api (there's really nothing special about dispatch anyway), we encourage the separation of actions and stores for low coupling, and to put action files next to the same use-case store files, for high cohesion.
+
+We will create our posts.actions.js file next to our posts.store.js file. The first action will be to fetch our posts from somewhere and update the posts store state with the setter that we just created.
+For now, we will “fake” the data that we are going to receive from the server. Our action should look like this:
+```js
+
+import {postsStore} from './posts.store';
+
+const posts = [
+  {
+    id: 1,
+    title: 'Post 1',
+    text: 'Post 1 text',
+    img: 'https://picsum.photos/200/200/?image=977'
+  },
+  {
+    id: 2,
+    title: 'Post 2',
+    text: 'Post 2 text',
+    img: 'https://picsum.photos/200/200/?image=1'
+  }
+];
+
+export function fetchPosts() {
+  postsStore.setPosts(posts);
+}
+```
+
+
 
 
