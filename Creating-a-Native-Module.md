@@ -104,6 +104,24 @@ Now return to Xcode
 5. In the popup window press Add Other… button
 6. Choose node_modules -> react-native -> React -> React.xcodeproj
 
+### Add React Native iOS Library
+
+Like in the previous step:
+1. Open Xcode
+2. Press on the **RNNativeToastLibrary (1)**  project on top (with blue icon)
+3. Choose **Build Pahses (2)**
+4. Press on **Link Binary with Libraries (3)** and press on the **plus button (4)** 
+
+Now At the popup window choose **libReact.a** (note to choose from ‘React’ target - as in the Image attached)
+
+<img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/libReacta.png" />
+
+Build your project (Command + B) and you can see that RCTBridgeModule.h is recognised
+
+## And now to the coding part
+
+
+
 
 
 
