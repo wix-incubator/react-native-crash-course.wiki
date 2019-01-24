@@ -183,6 +183,14 @@ Under the hood, it’s using ListItem from the OS ui-lib and applying styling th
 
 [commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/40a676203546bba1b4c0890616457d3af814f029)
 
+## Summary and Recap
+In this section, we used react-native-ui-lib to redesign our app. We talked about why it’s important to have a strict and consistent design, We got familiar with the ui-lib presets, used modifiers, and refactor our app to use ui-lib components. This is how our app looks like now:
+
+<img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/finalApp.gif" align="center" height="600px">
+
+Bear in mind that we only used a very small portion of what this powerful library gives us, but I hope that now you will feel more familiar with the library and it’s docs and could explore the features that it offers on your own. Take your time and play with it a little bit and try to give the app your own look.
+
+
 
 
 
