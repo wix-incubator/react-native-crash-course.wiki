@@ -1,36 +1,35 @@
-> > Previous: [Step #1 “Build the App Navigation"](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%231:-Build-the-App-Navigation-(with-react-native-navigation))
+- [x] [Step #1: **Build the App Navigation**](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%231:-Build-the-App-Navigation-(with-react-native-navigation))
 
 ## What we're going to do
 
-In this section, we will enable adding, displaying, and deleting a post with [Remx](https://github.com/wix/remx) - Wix's open source state management library, though you can use any state management solution you'd like (Redux, Mobx, or anything else).
+In this section we will enable adding, displaying, and deleting a post with [Remx](https://github.com/wix/remx) - Wix's open source state management library, though you can use any state management solution you'd like (Redux, Mobx, or anything else).
 
-We are going to:
+To that end, we are going to:
 
-1. Create a store that will hold and manage all of our posts data (add a post, get a post, etc.)
-1. We will write actions that will hold our business logic and will invoke the store getters and setters according to our needs.
-1. We will connect our component to display the data from the store
-
-> _**Note**: Before we start, a quick note. We are not going to go into the big argument about Redux Vs Mobx Vs other state management solutions. Some of our projects are using Redux, Some are using Mobx, some are even using both, and you can use any state management solution that you would like. We recommend using our own open source in-house state management library called Remx._
+* Create a Remx store to hold and manage all of our posts' data.
+* Write actions that will hold our business logic and invoke the store's getters and setters according to our needs.
+* Connect our `PostLists` component to display the data from the store.
 
 ## About Remx
 When the Wix Mobile Team started to build the Wix App, they took a look at all of the well-known and battle-tested choices mentioned above - Redux, Mobx, Local component state, and others. They felt that a large-scale project that lots of developers from different teams will work on, needs a combination that will take only the pros from each of these methods. And So Remx was born.
 
 Remx takes the redux (flux) architecture and enforces it through a short, simple, clean, strict, and easy to learn API. Almost zero boilerplate! And we think that it's time for you to fall in love with Remx. 
 
-## Preliminaries
-1. Have no idea what is Flux? watch the following [video](https://www.youtube.com/watch?v=nYkdrAPrdcw#t=10m10s) (14 min)
-1. Watch [[Redux] - The Best Explanation of How it Works](https://www.youtube.com/watch?v=3sjMRS1gJys) - The first 18 min has a great explanation about why we need state management. 
-1. To understand why we created Remx, read this short [documentation](https://github.com/wix/remx#why) (5 min read).
-1. Watch a talk by Yedidya.K explaining the benefits of remx: [Remx: The Happy Middle](https://www.youtube.com/watch?v=_hLnBlqKrIA) (21:37 min)
+> We are not going to go into the big argument about Redux Vs Mobx Vs other state management solutions. Some of our projects use Redux, some use Mobx, some are even using both. We recommend using our own open source in-house state management library called Remx.
 
-## Install Remx
+## Preliminaries
+* Have no idea what Flux is? Watch the following [video](https://www.youtube.com/watch?v=nYkdrAPrdcw#t=10m10s) (14 min)
+* To understand why we created Remx, read this short [documentation](https://github.com/wix/remx#why) (5 min read).
+* Watch a talk by Yedidya K explaining the benefits of Remx: [Remx: The Happy Middle](https://www.youtube.com/watch?v=_hLnBlqKrIA) (21:37 min)
+
+# Getting Started
+## 1. Install Remx
 Go to your terminal and run: `npm install --save remx`
 
-## Create Your Remx Store
-We will start by creating a `posts.store.js` file with our remx store.
+## 2. Create a Remx Store
+Create a `posts.store.js` file for your Remx store.
+The first thing that we need to decide is how our state will be structured - for simplicity use the following structure, where posts are structured in an array:
 
-The first thing that we need to decide, is how our state will be structured. 
-For simplicity we will choose to go with the following structure where the posts are structured in an array:
 ```js
 {
   "posts": [
@@ -50,14 +49,24 @@ For simplicity we will choose to go with the following structure where the posts
 }
 ```
 
-There are a lot of tips for structuring your app state. You can read the following post: [Avoiding Accidental Complexity When Structuring Your App State](https://hackernoon.com/avoiding-accidental-complexity-when-structuring-your-app-state-6e6d22ad5e2a) by Tal Kol. Following the tips in the above article will probably lead us not to use arrays but in order to keep our example as simple as possible, and avoiding the need to parse our data, we will stick with arrays (But again it’s important to understand that arrays will probably won’t be the smart choice on a real project).
+> There are many tips for structuring your app state. You can read the following post: [Avoiding Accidental Complexity When Structuring Your App State](https://hackernoon.com/avoiding-accidental-complexity-when-structuring-your-app-state-6e6d22ad5e2a) by Tal Kol.  
+Following the tips in this article will probably lead you **not to use arrays** in a real project - indeed, it's not the smartest choice. We're doing it here just to keep our example as simple as possible, and to avoid the need to parse our data.
 
-Remx api is super slim and includes only 4 methods, we will use 3 of them in our `posts.store.js` file:
+# Define Your Remx Store
 
-`remx.state(initialState)`
+Remx API is super slim and includes only 4 functions, we will use 3 of them in our `posts.store.js` file: state, getters, and setters.
 
-The state function takes a plain object and makes it observable. The state should be defined inside the store, and should not be exported. All the interactions with the state should be done through exported getters and setters. Any change to the state will trigger a re-render of any connected react component that should be effected from the change. If for example you have a state with two props, A and B, and you have a connected component that is using only prop A, only changes to prop A will trigger re-render of the component.
-We will start by defining our store with an empty posts array:
+## 3. Create an empty posts array and define the state
+
+**How `remx.state(initialState)` Works**
+
+* The `state` function takes a plain object and makes it observable.
+* The state should be defined **inside** the store, and should not be exported. 
+* All interactions with the state should be done through **exported** getters and setters. 
+* Any change to the state will trigger a re-render of any connected react component that should be effected from the change. So for example if you have a state with two props, A and B, and you have a connected component that is using only prop A, only changes to prop A will trigger a re-render of the component.
+
+Here's what your `posts.store.js` file should look like:
+
 ```js
 import * as remx from 'remx';
 const initialState = {
@@ -65,14 +74,16 @@ const initialState = {
 };
 const state = remx.state(initialState);
 ```
+## 4. Add Getters and Setters 
 
-`remx.getters(...)`
+**How `remx.getters(...)` Works**  
+* All functions that will **return** parts of the state should be wrapped within the `getters` function 
+* The wrapped `getters` functions should be defined inside the same store file and should be exported 
+* Remx has an automatic caching mechanism for `getters` for preventing unnecessary renders.
 
-All the functions that are going to return parts of the state should be wrapped within the Getters function. The wrapped getters functions should be defined inside the same store file and should be exported. remx has an automatic caching mechanism for getters for preventing unnecessary renders.
-
-`remx.setters(...)`
-
-All the functions that are going to change parts of the state should be wrapped within the Setters function. The wrapped setters functions should be defined inside the store and should be exported.
+**How `remx.setters(...)` Works**  
+* All functions that will **change** parts of the state should be wrapped within the `setters` function
+*The wrapped `setters` functions should be defined inside the store and should be exported.
 
 In our example, Because we structured our app with arrays, and exactly in the same way that we are going to display and set our data, our getters and setters will be pretty dumb for now, they will only set the posts and get the posts. 
 
