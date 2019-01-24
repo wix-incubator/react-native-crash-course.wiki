@@ -127,6 +127,13 @@ When running `npm run start-e2e` it will override the default files with the one
 
 To check that it works you can duplicate one of your files and change its behavior. For example, duplicate `posts.action.js` and in the deletePost function add alert(‘e2e’). Run the app with `npm run start-e2e` and make sure that when deleting a post the alert is triggered and when running the app with `npm run start` the alert does not get triggered.
 
+### Creating a separate api file
+
+Currently, all of our server calls are located at our `posts.actions.js` file. The best practice is to separate all of those calls to a separated file, it will make our code look much cleaner and will enable us to reuse our code. So let's create an `api.js` file with all of our api calls.
+
+This is how our [`posts.actions.js`](https://github.com/wix-playground/wix-mobile-crash-course/blob/master/src/posts/posts.actions.js) and [`api.js`](https://github.com/wix-playground/wix-mobile-crash-course/blob/master/src/api.js) files should look like.
+
+
 
 
 
