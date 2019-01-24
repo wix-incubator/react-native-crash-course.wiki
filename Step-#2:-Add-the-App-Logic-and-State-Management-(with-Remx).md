@@ -224,4 +224,38 @@ Run the fake server
 
 That is it, we now have our own REST api server, if you will go to http://localhost:3000/posts/1, you'll get our posts.
 
+## Fetching our posts from our server
+
+So now instead of mocking the posts data, we can fetch it in our action from our server.
+As we already said, actions can be asynchronous. We will transform our fetchPosts action into an asynchronous function and we will use fetch to [fetch](https://facebook.github.io/react-native/docs/network) the data:
+
+```js
+import {postsStore} from './posts.store';
+
+export async function fetchPosts() {
+  const response = await fetch('https://localhost:3000/posts');
+  const posts = await response.json();
+  postsStore.setPosts(posts);
+}
+```
+
+Refreshing the app, it should display the posts from our fake server.
+
+Remx also has an api for adding a logger that will enable us to log all getter/setter, mapStateToProps and component render calls. Just add the following lines to the index.js file:
+`import {registerLoggerForDebug} from 'remx'`
+`registerLoggerForDebug(console.log); `
+
+<img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/remx-logger.png" align="center">
+
+Adding the logger we can see the full data flow that we currently have in our app. mapStateToProps with 0 posts > PostsList gets rendered > setPosts setters is called setting the posts from the server > mapStateToProps with the new posts > PostsList gets rendered again.
+
+That’s it, we have our remx store and our own fake server and we can continue working on our app logic: Adding Posts, Deleting posts etc.
+
+## Adding Post
+
+
+
+
+
+
 
