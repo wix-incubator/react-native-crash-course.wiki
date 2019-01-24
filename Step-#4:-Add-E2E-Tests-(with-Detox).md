@@ -14,7 +14,7 @@ Before we dive into writing tests for our app, make sure to go over the prelimin
 
 ## Installation
 
-Follow Detox Getting Started guide and add Detox to your project. We recommend using mocha and not Jest as your test runner for detox.
+Follow [Detox Getting Started guide](https://github.com/wix/Detox/blob/master/docs/Introduction.GettingStarted.md) and add Detox to your project. We recommend using mocha and not Jest as your test runner for detox.
 
 You should now have your first 3 failing tests. Congrats!
 
