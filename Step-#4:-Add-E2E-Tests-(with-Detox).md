@@ -59,7 +59,7 @@ Make sure that your hardware keyboard is not connected with your simulator (cmd+
 
 If you need any hints, you can check the final e2e test file [here](https://github.com/wix-playground/wix-mobile-crash-course/blob/master/e2e/firstTest.spec.js).
 
-<img src"https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/e2e.gif" />
+<img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/e2e.gif" />
 
 
 
