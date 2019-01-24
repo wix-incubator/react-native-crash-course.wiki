@@ -1,3 +1,5 @@
+**WIP**
+
 In order to integrate native code to our application, a native module is used.
 A native module has a set of javascript functions and implemented natively for each platform
 
