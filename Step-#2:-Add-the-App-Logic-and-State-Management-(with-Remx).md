@@ -296,7 +296,7 @@ onSavePressed() {
 
 All actions described in this section are provided in this [commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/d88307d9b0eb8084957e8c571e8d3427e60853a5).
 
-## Displaying the Post commit
+## Displaying the Post
 
 It’s time to spend some time on our posts list and ViewPost screen. We will use react-native FlatList to create a list of our posts, and we will pass the post to the ViewPost screen.
 
@@ -337,7 +337,47 @@ We will use the post and display it on the ViewPost screen.
 
 All actions described in this section are provided in this [commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/1cfffd6be2cb7255d6bb2d86f1b342cf47bdf46a?diff=unified).
 
+## Deleting Posts
 
+The last thing that we will do in this section will be to add the option to delete a post. Again, we will start with our store and add a `deletePost` setter in our store.
+
+```js
+deletePost(id) {
+    state.posts = filter(state.posts, post => post.id !== id);
+}
+```
+
+Bear in mind that we are using lodash filter function that does not mutate the state and returns a new array.
+
+We will then move to our actions file and add the `deletePost` action:
+
+```js
+export async function deletePost(id) {
+  await fetch(`http://localhost:3000/posts/${id}`, {
+    method: 'DELETE'
+  });
+  postsStore.deletePost(id);
+}
+```
+
+We are deleting the post from the server and then we are deleting it from our state.
+We will now use the action inside our ViewPost screen in the onPostDeletePressed function.
+
+All actions described in this section are provided in this [commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/10d7e95ff47b0c0135d3a17b1962f4956f85e74d).
+
+## Quick Recap
+
+So what have we learned in this tutorial?
+
+* We created our Remx store and connected it to our PostList screen
+* We created a fake server in 30 sec.
+* We learn how to work with remx and async actions.
+* We started to implement our app features, On each feature we started from creating the setter is the store > implementing the action > using it in the component
+
+Feel like you want to some challenge? Try implementing the following feature: From the PostView screen add an Edit button which will open a modal in which you will be able to edit posts. Think about the following questions before you start:
+1. Should the EditPost screen be a pushed screen or a modal?
+2. When you will update the post, would the PostList screen will be re-rendered and updated? Why? 
+3. Would the ViewPost screen will be re-rendered and updated? Why? What do we need to do for it to work? 
 
 
 
