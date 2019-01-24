@@ -7,3 +7,9 @@ React-native-ui-lib is our open source UI toolset & components library for React
 Wix App, for example, is using a private ui-lib library - wix-react-native-ui-lib as a wrapper around react-native-ui-lib. Most of the components come directly from react-native-ui-lib, and are customized to our purpose and visual language (One App purpose).
 
 <img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/ui-lib%20screens%20(1).png" align="center" height="600px">
+
+## Preliminaries
+1. Watch this video: The Mighty uilib - Ethan Sharabi - WixMobile (36 min)
+2. Read this article about layout modifiers: Easy Layouting with React Native (10 min)
+3. Follow these steps to run the ui-lib demo project and play with it for a bit. Go over the Presets, Check out the components and inputs screen, check out the lists and view the Apple music example. 
+4. Make sure to save react-native-ui-lib docs in your bookmarks.  
