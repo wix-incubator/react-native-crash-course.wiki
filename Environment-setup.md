@@ -8,9 +8,9 @@ In this article, we gathered everything that you will need for developing apps w
   * [IDE](#ide)
   * [Test Runner](#test-runner)
   * [Debugger](#debugger)
-* iOS / Android
-  * Xcode
-  * Android Studio
+* [iOS / Android](ios--android)
+  * [Xcode](#xcode)
+  * [Android Studio](#android-studio)
 
 ## Terminal
 
