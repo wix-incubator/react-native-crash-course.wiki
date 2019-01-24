@@ -133,6 +133,16 @@ A couple of hints:
 * Use jest.mock to mock `posts.actions`
 * If you are having any trouble, you can take a look at the final tests in [here](https://github.com/wix-playground/wix-mobile-crash-course/blob/master/src/posts/screens/AddPost.presenter.test.js)
 
+## Quick Recap
+In this section, we learn a bit about why to test and what are the challenges when testing a react-native app. In addition, we added unit tests to our app.
+
+I hope that you are starting to get the feeling about why tests are good for you and how it can give you the confidence when refactoring code or diving into a code that someone else wrote.
+
+-----
+
+## What’s Next
+* [Performance - Tools and Best Practices](WIP)
+
 
 
 
