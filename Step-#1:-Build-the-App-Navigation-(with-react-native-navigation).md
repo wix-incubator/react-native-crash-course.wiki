@@ -5,6 +5,10 @@ In this section, we are going to build the skeleton of our app using [react-nati
 
 This tutorial will help you learn its basic functionality and feel more comfortable diving into the more complex features and API. You can view the full documentation [here](https://wix.github.io/react-native-navigation/#/).
 
+## Useful links
+* React-native-navigation [docs](https://wix.github.io/react-native-navigation/#/docs/screen-api)
+* [React-native-navigation on stack overflow](https://stackoverflow.com/questions/tagged/react-native-navigation)
+
 ## What we’re going to do
 Here is the outline of what we are going to build in this section:
 
