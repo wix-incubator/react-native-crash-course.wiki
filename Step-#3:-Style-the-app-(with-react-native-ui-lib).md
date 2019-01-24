@@ -86,5 +86,24 @@ export default ViewPost;
 
 [commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/13d14804630120e38a1d04725cf3959c8ccc1206)
 
+## Refactoring the “Delete” Button
+
+The [Button](https://z448401921.github.io/react-native-ui-lib/uilib-docs/public/docs/Button/) component is a good example of a simple component in the ui-lib. In the [docs](https://z448401921.github.io/react-native-ui-lib/uilib-docs/public/docs/Button/) we can read that It’s wrapping react-native TouchableOpacity component and adding multiple props that we can use. In addition to all the props that we can pass to TouchableOpacity, we can also pass multiple props as described in the docs. It also gives us a default styling that we can easily play with. Let’s refactor our “Delete” button:
+
+```js
+<Button
+   label="Delete Post"
+   text80
+   red20
+   bg-red70
+   fullWidth
+   onPress={this.onPostDeletePressed}
+/>
+```
+
+Here is how our button will look now:
+<img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/deleteButton.png" align="center" height="600px">
+
+
 
 
