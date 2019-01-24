@@ -382,7 +382,7 @@ Feel like you want to some challenge? Try implementing the following feature: Fr
 -----
 
 ## What’s Next
-* [Making our app stunning using react-native-ui-lib](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-3:-Style-the-app-(With-react-native-ui-lib))
+* [Step #3: Style the app (with react native ui lib)](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%233:-Style-the-app-(with-react-native-ui-lib))
 
 
 
