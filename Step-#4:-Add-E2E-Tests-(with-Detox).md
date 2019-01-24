@@ -41,5 +41,26 @@ it('should display the posts list on app launch', async () => {
 });
 ```
 
+## Writing the rest of our Tests
+
+End to End tests is at the top of the testing pyramid. They should test our app main flows. Why not just testing everything with e2e tests? E2e tests are “expensive”, all of our tests, including detox tests, run on CI, consider an app with hundreds of e2e tests, it will take ages to run on CI.
+Detox tests also don’t give us an instance feedback cycle, We can exclude single tests (using .only) but still, we will not be able to get that green-red feedback loop while we are developing as we have with unit and component tests.
+
+Write the following tests in your app:
+* It should display a post
+* It should add a post
+* It should delete a post
+
+A couple of suggestion when writing your tests:
+A good test should be readable to everyone and not only for developers. Try to create a driver which will make your test look like a simple user flow.
+Try splitting your tests into [Given When Then](https://solidsoft.wordpress.com/2017/05/16/importance-of-given-when-then-in-unit-tests-and-tdd/) sections.
+You can use your mac “Accessibility inspector” to [inspect your app testIDs](https://wix.slack.com/archives/C0L5Z2ACC/p1536240791000100). On the top left corner choose the simulator as the source > Click on the target icon > point out on any component to view it’s testID. 
+Make sure that your hardware keyboard is not connected with your simulator (cmd+shift+k) it often fails tests because the simulator doesn’t open the simulator keyboard.
+
+If you need any hints, you can check the final e2e test file here.
+
+
+
+
 
 
