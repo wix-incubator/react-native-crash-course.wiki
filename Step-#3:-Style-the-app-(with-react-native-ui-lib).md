@@ -11,4 +11,80 @@ Wix App, for example, is using a private ui-lib library - wix-react-native-ui-li
 ## Preliminaries
 1. Follow [these steps](https://github.com/wix/react-native-ui-lib/wiki/SETUP) to run the ui-lib demo project and play with it for a bit. Go over the Presets, Check out the components and inputs screen, check out the lists and view the Apple music example. 
 1. Read this article about layout modifiers: [Easy Layouting with React Native](https://medium.com/the-react-native-log/easy-layouting-with-react-native-b96c4c6fae7) (10 min)
-1. Make sure to save [react-native-ui-lib docs](https://z448401921.github.io/react-native-ui-lib/uilib-docs/public/docs/) in your bookmarks.  
+1. Make sure to save [react-native-ui-lib docs](https://z448401921.github.io/react-native-ui-lib/uilib-docs/public/docs/) in your bookmarks.
+
+# Installation
+
+`npm install --save react-native-ui-lib`
+
+React-native-ui-lib is a wrapper around react-native components. It takes a normal react-native component and adds additional capabilities and styling. So we will need to change all of our components imports from react-native to react-native-ui-lib.
+
+[commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/0695bd62bef51709ec9775fb6f4a0630ad82e5e2)
+
+## Styling
+
+Currently, our app is styling each component separately. For example, our style object of the title in the ViewPost screen can look something like this:
+
+```js
+title: {
+    fontSize: 28,
+    fontWeight: Platform.OS === 'ios' ? '300':undefined,
+    fontFamily: Platform.OS === 'android' ? 'sans-serif-light':undefined,
+    color: '#8d007b',
+    textAlign: 'center',
+    marginTop: 23
+  }
+```
+
+This is very bad. Why? It’s very time consuming, we have lots of duplicate code, we don’t have any control over the app style. One of the most important things about creating a visual language is to have strict roles and presets of styling (Color, Typography etc). Consider a large app with multiple developers and designers and everybody will just manually write any style they want for each component. It will be a mess… We will have multiple types of styles cross the app and if we would want to change something (let’s say the size of all of our app titles) we will need to do it on each screen.
+
+Luckily, the UILib already comes with a set of predefined constants and presets. [Colors](https://github.com/wix/react-native-ui-lib/blob/dec607df9c94fd37e3dc6f01b1db6847d24f1155/src/style/colorsPalette.js), [Typography](https://github.com/wix/react-native-ui-lib/blob/dec607df9c/src/style/typography.js), [Shadows](https://github.com/wix/react-native-ui-lib/blob/dec607df9c/src/style/shadows.js) and more. You can easily use it anywhere in your code. It's also very easy to [define your own presets](https://github.com/wix/react-native-ui-lib/wiki/STYLE).
+
+We will use the predefined presets from the ui-lib and refactor our app to use them. There are two ways that we can do it:
+
+1. Importing the presets and spreading them in the style object.
+```js
+import {Colors, Typography} from 'react-native-ui-lib';
+...
+title: {
+    ...Typography.text40,
+    color: Colors.purple10,
+    textAlign: 'center',
+    marginTop: 23
+  },
+```
+2. Using the ui-lib [modifiers](https://github.com/wix/react-native-ui-lib/wiki/MODIFIERS). As you already read in the preliminaries section, modifiers can be used for layout, but they can also be used for styling. It’s quick, readable and less code. You can check out in the documentation which modifiers can be used on each component. Let’s do a quick refactor and move our app to use modifiers. For example, this is how our ViewPost screen can look (we removed the styles object completely):
+
+```js
+import {Button} from 'react-native';
+import {View, Text} from 'react-native-ui-lib';
+...
+class ViewPost extends Component {
+  ...
+
+  render() {
+    const {title, text} = this.props.post;
+
+    return (
+      <View flex spread padding-24>
+        <View>
+          <Text text30 purple10>{title}</Text>
+          <Text text70 dark20 marginT-12>{text}</Text>
+        </View>
+        <Button
+          title="Delete Post"
+          onPress={this.onPostDeletePressed}
+          color={'red'}
+        />
+      </View>
+    );
+  }
+}
+
+export default ViewPost;
+```
+
+[commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/13d14804630120e38a1d04725cf3959c8ccc1206)
+
+
+
