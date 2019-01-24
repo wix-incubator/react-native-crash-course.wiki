@@ -87,6 +87,52 @@ Looking at the Pros and Cons:
 | Production E2E     | Real User Experience <br> Easy to setup <br> Easy to write <br> High Confidence    | Flaky <br> SLow <br> Hard to maintain    |
 | Mock E2E     | Closer to Code <br> Stable <br> Easy to maintain    | Hard to setup <br> Hard to write    |
 
+We believe that mocked E2E tests are the best way to actually run integration tests on react-native.
+
+So when thinking about the tests that we just wrote in the previous section, we can notice a huge problem which can simulate problems that we will have when running production e2e… In one test we are adding a post and on the next test, we are depending on the fact that this post already exists and deleting him. If we will change the order of those tests the “delete a post” test will fail. Tests cannot be dependent on one another, they should always run with the same input and the same output.
+Let's fix it.
+
+## Creating our Detox Mock Server
+
+For an app to use a mock server we’ll need to somehow make the app know when it should not try to connect to the actual server. The way of doing it is by creating a new flavor of our Javascript bundle that uses different endpoints.
+
+<img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/detoxMock.png" />
+
+### Configuration
+
+In order to do it:
+
+1. Follow the instruction [here](https://github.com/wix/Detox/blob/master/docs/Guide.Mocking.md#configuration) to configure `Metro` by creating `rn-cli.config.js` to your root dir and setting resolver.sourceExts to prioritize any given source extension over the default one.
+
+Here is how it looks in our project
+
+```js
+const defaultSourceExts = require('metro-config/src/defaults/defaults').sourceExts
+module.exports = {
+  resolver: { 
+    sourceExts: process.env.RN_SRC_EXT
+                ? process.env.RN_SRC_EXT.split(',').concat(defaultSourceExts)
+                : defaultSourceExts
+  }
+};
+```
+
+2. In `package.json` we will add an additional script
+
+```js
+"start-e2e": "RN_SRC_EXT=e2e.js react-native start",
+```  
+
+When running `npm run start-e2e` it will override the default files with the ones with the e2e extention.
+
+To check that it works you can duplicate one of your files and change its behavior. For example, duplicate `posts.action.js` and in the deletePost function add alert(‘e2e’). Run the app with `npm run start-e2e` and make sure that when deleting a post the alert is triggered and when running the app with `npm run start` the alert does not get triggered.
+
+
+
+
+
+
+
 
 
 
