@@ -1,6 +1,14 @@
 > > Previous: [Step #1 “Build the App Navigation"](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%231:-Build-the-App-Navigation-(with-react-native-navigation))
 
+## What we're going to do
+
 In this section, we will enable adding, displaying, and deleting a post with [Remx](https://github.com/wix/remx) - Wix's open source state management library, though you can use any state management solution you'd like (Redux, Mobx, or anything else).
+
+We are going to:
+
+1. Create a store that will hold and manage all of our posts data (add a post, get a post, etc.)
+1. We will write actions that will hold our business logic and will invoke the store getters and setters according to our needs.
+1. We will connect our component to display the data from the store
 
 > _**Note**: Before we start, a quick note. We are not going to go into the big argument about Redux Vs Mobx Vs other state management solutions. Some of our projects are using Redux, Some are using Mobx, some are even using both, and you can use any state management solution that you would like. We recommend using our own open source in-house state management library called Remx._
 
