@@ -9,7 +9,6 @@ Wix App, for example, is using a private ui-lib library - wix-react-native-ui-li
 <img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/ui-lib%20screens%20(1).png" align="center" height="600px">
 
 ## Preliminaries
-1. Watch this video: The Mighty uilib - Ethan Sharabi - WixMobile (36 min)
-2. Read this article about layout modifiers: Easy Layouting with React Native (10 min)
-3. Follow these steps to run the ui-lib demo project and play with it for a bit. Go over the Presets, Check out the components and inputs screen, check out the lists and view the Apple music example. 
-4. Make sure to save react-native-ui-lib docs in your bookmarks.  
+1. Follow [these steps](https://github.com/wix/react-native-ui-lib/wiki/SETUP) to run the ui-lib demo project and play with it for a bit. Go over the Presets, Check out the components and inputs screen, check out the lists and view the Apple music example. 
+1. Read this article about layout modifiers: [Easy Layouting with React Native](https://medium.com/the-react-native-log/easy-layouting-with-react-native-b96c4c6fae7) (10 min)
+1. Make sure to save [react-native-ui-lib docs](https://z448401921.github.io/react-native-ui-lib/uilib-docs/public/docs/) in your bookmarks.  
