@@ -102,7 +102,90 @@ The [Button](https://z448401921.github.io/react-native-ui-lib/uilib-docs/public/
 ```
 
 Here is how our button will look now:
+
 <img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/deleteButton.png" align="center" height="600px">
+
+## Refactoring the Posts List
+
+Our app is starting to look decent and the last thing that we need to do is to take care of the post list. We will use the ui-lib [ListItem](https://z448401921.github.io/react-native-ui-lib/uilib-docs/public/docs/ListItem/) component. Let’s update our renderItem function and give our list basic styling:
+```js
+...
+
+renderItem = ({item}) => (
+    <ListItem
+      activeBackgroundColor={Colors.purple70}
+      activeOpacity={0.1}
+      height={77.5}
+      onPress={() => this.pushViewPostScreen(item)}
+    >
+      <ListItem.Part left>
+        <Image
+          source={{uri: item.img}}
+          style={styles.image}
+        />
+      </ListItem.Part>
+      <ListItem.Part middle column containerStyle={[styles.border, {paddingRight: 17}]}>
+        <ListItem.Part containerStyle={{marginBottom: 3}}>
+          <Text dark10 text70 style={{flex: 1, marginRight: 10}} numberOfLines={1}>{item.title}</Text>
+        </ListItem.Part>
+        <ListItem.Part>
+          <Text style={{flex: 1, marginRight: 10}} text90 dark40 numberOfLines={1}>{item.text}</Text>
+        </ListItem.Part>
+      </ListItem.Part>
+    </ListItem>
+  );
+
+  render() {
+    return (
+      <FlatList
+        data={this.props.posts}
+        keyExtractor={item => `{key-${item.id}`}
+        renderItem={this.renderItem}
+      />
+    );
+  }
+}
+
+function mapStateToProps() {
+  return {
+    posts: postsStore.getPosts()
+  };
+}
+
+export default connect(mapStateToProps)(PostsList);
+
+
+const styles = StyleSheet.create({
+  image: {
+    width: 54,
+    height: 54,
+    borderRadius: BorderRadiuses.br20,
+    marginHorizontal: 14,
+  },
+  border: {
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderColor: Colors.dark60,
+  }
+});
+```
+
+The [ListItem](https://z448401921.github.io/react-native-ui-lib/uilib-docs/public/docs/ListItem/) component is very flexible and was design to support multiple styles, this is why the renderItem function seems a bit long. It will be great to refactor it and move it into a separated component, you can do it now, or wait for the wix-react-native-ui-lib section. As you probably remember, We talked about the fact that wix-react-native-ui-lib repo is a private repo that wraps the OS ui-lib and adds customization that is only relevant for the Wix App. For example, the api in wix-react-native-ui-lib will look something like this:
+
+```js
+<WixListItem 
+  title={post.title} 
+  subtitle={post.text} 
+  thumbnail={{uri: post.img}}
+/>
+```
+
+Under the hood, it’s using ListItem from the OS ui-lib and applying styling that is only relevant for Wix App.
+
+[commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/40a676203546bba1b4c0890616457d3af814f029)
+
+
+
+
 
 
 
