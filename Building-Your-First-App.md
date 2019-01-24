@@ -16,7 +16,7 @@ We will follow this workflow, step-by-step:
 2. [Adding the **app business logic** and **state management**](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%232:-Add-the-App-Logic-and-State-Management-(with-Remx)) (with Remx)
 3. [**Style** the app](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%233:-Style-the-app-(with-react-native-ui-lib)) (with react-native-ui-lib)
 4. [Add **e2e tests**](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%234:-Add-E2E-Tests-(with-Detox)) (with Detox)
-5. [Add **unit tests**](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Adding-Unit-Tests-with-Jest) (with Jest)
+5. [Add **unit tests**](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%235:-Add-Unit-Tests-(with-Jest)) (with Jest)
 
 
 Each step is comprised of 2 parts:
