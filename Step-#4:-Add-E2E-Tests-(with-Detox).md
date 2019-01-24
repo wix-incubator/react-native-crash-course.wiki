@@ -61,6 +61,35 @@ If you need any hints, you can check the final e2e test file [here](https://gith
 
 <img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/e2e.gif" />
 
+## Mocking
+
+One rule that should guide any test scenario is predictability. Whenever you write tests, you need to make sure that the inputs are consistent and the outputs are consistent.
+
+There are two types of tests that we do with Detox:
+
+* **Production e2e**
+
+Every part of the system is being tested (including the server). It’s the closest thing to a real user sitting with a device in his hand. It has many uncontrollable variables and each one can affect the test outcome. For example, if the network is down, the test will fail. If the server has bugs, the test will fail. If your app has AB tests, you can get a different one on each run and the test will fail… We can’t trust those tests to be rock-solid.
+
+So why do we do production e2e tests? The main benefit is that we can reduce the amount of manual testing that we do. Consider running a test suite of 100 tests and 10 fails. We can then only check manually 10 scenarios and investigate the issue (maybe it’s a real issue, maybe it’s a server issue etc.)
+
+* **Mock e2e** (or UI Automation)
+
+As opposed to production E2E, in a mock E2E test, we are setting controlled and consistent inputs and environment replacing all endpoints with mock servers and data. We are controlling the servers and the requests and responses that the test will get. For example, in our app, we would be able to tell detox to test with our mock server and on production to use a real server.
+
+A mock E2E test is predictable and stable and will just keep working because the environment and the server will be the same on each run. On the other hand, it will not catch any bugs or integration issues with the real server.
+
+
+Looking at the Pros and Cons:
+
+|     | Pros | Const |
+| ---------------- | ---------------- | ---------------- |
+| Production E2E     | Real User Experience <br> Easy to setup <br> Easy to write <br> High Confidence    | Flaky <br> SLow <br> Hard to maintain    |
+| Mock E2E     | Closer to Code <br> Stable <br> Easy to maintain    | Hard to setup <br> Hard to write    |
+
+
+
+
 
 
 
