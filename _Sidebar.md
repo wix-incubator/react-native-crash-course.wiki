@@ -13,7 +13,7 @@
 ## Building Your First App 📱
 * [Intro](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Building-Your-First-App)
 * [Step #1: Build the App Navigation (with react-native-navigation)](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%231:-Build-the-App-Navigation-(with-react-native-navigation))
-* [Step #2: Add the App Logic and State Management (with Remx)](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%232:-Add-the-App-Logic-and-State-Management-(with-Remx))
+* [Step #2: Add the App Logic and State Management (with Remx)](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%232:-App-Logic-and-State-Management-(with-Remx))
 * [Step #3: Style the app (with react native ui lib)](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%233:-Style-the-app-(with-react-native-ui-lib))
 * [Step #4: Add E2E tests (with Detox)](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%234:-Add-E2E-Tests-(with-Detox))
 * [Step #5: Add unit tests (with Jest)](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%235:-Add-Unit-Tests-(with-Jest))
