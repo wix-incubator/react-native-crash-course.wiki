@@ -1,4 +1,4 @@
-- [x] [Step #1: **App Navigation**](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%231:-Build-the-App-Navigation-(with-react-native-navigation))
+https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%231:-App-Navigation-(with-react-native-navigation))
 
 ## What we're going to do
 
