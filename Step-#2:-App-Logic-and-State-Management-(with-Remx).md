@@ -7,8 +7,8 @@ In this section we will enable adding, displaying, and deleting a post with [Rem
 To that end, we are going to:
 
 * Create a Remx store to hold and manage all of our posts' data.
-* Write actions that will hold our business logic and invoke the store's getters and setters according to our needs.
-* Connect our `PostLists` component to display the data from the store.
+* Write actions to hold our business logic and invoke the store's getters and setters according to our needs.
+* Connect our `PostList` screen component to actions on the data from the store.
 
 ## About Remx
 When the Wix Mobile Team started to build the Wix App, they took a look at all of the well-known and battle-tested choices mentioned above - Redux, Mobx, Local component state, and others. They felt that a large-scale project that lots of developers from different teams will work on, needs a combination that will take only the pros from each of these methods. And So Remx was born.
@@ -52,7 +52,7 @@ The first thing that we need to decide is how our state will be structured - for
 > There are many tips for structuring your app state. You can read the following post: [Avoiding Accidental Complexity When Structuring Your App State](https://hackernoon.com/avoiding-accidental-complexity-when-structuring-your-app-state-6e6d22ad5e2a) by Tal Kol.  
 Following the tips in this article will probably lead you **not to use arrays** in a real project - indeed, it's not the smartest choice. We're doing it here just to keep our example as simple as possible, and to avoid the need to parse our data.
 
-# Defining Your Remx Store
+# Defining your Remx store
 
 Remx API is super slim and includes only 4 functions, we will use 3 of them now to hold and manage our posts' data in our `posts.store.js` file: state, getters, and setters.
 
@@ -117,14 +117,14 @@ export const postsStore = {
 };
 ```
 
-# Creating an Action
-
+# Writing your first action
 Actions are where we put our imperative business logic, and so we call them by simply invoking them (with arguments if needed). Actions can be asynchronous, and shouldn't return anything (to enforce uni-directional data flow). 
 
-## 5. Create a `posts.actions.js` file next to the `posts.store.js` file
-We don't need any dispatching function because our stores are just plain old JS objects (that we tested separately). So although not a part of the API (there's really nothing special about dispatch anyway), we encourage the separation of actions and stores for low coupling, and to put action files next to the same use-case store files, for high cohesion.
+Create a `posts.actions.js` file next to the `posts.store.js` file.
 
-## 6. Add the `fetchPosts' Action 
+> We don't need any dispatching function because our stores are just plain old JS objects (that we tested separately). So although not a part of the API (there's really nothing special about dispatch anyway), we encourage the separation of actions and stores for low coupling, and to put action files next to the same use-case store files, for high cohesion.
+
+## 5. Add the `fetchPosts` Action 
 The first action will fetch our posts from somewhere and update the posts store state with the setter that you just created. For now, we will “fake” the data that we will later receive from the server.  
 
 Your action should look like this:
@@ -153,17 +153,17 @@ export function fetchPosts() {
 }
 ```
 
-# Displaying Posts' Data 
+# Displaying posts' data 
 
-## 7. Connect the PostsList screen to display posts from the store
+## 6. Connect the PostsList screen to display posts from the store
 `remx.connect(mapStateToProps)(MyComponent)` connects a react component to the state. This function can optionally take a `mapStateToProps` function, for mapping the state into props.  
 
 > If you are used to redux you can keep working with `mapStateToProps` but it’s important to understand that you can also just import the store and call the getters straight from your component.
 
-- [ ] In `componentDidMount`, use the `fetchPosts` action that you just created.
-- [ ] Create a `mapStateToProps` function that will use the getter that we created to get the posts. (You can also avoid using `mapStateToProps` and just call the getter when you need it.
-- [ ] Connect your component to the `mapStateToProps` function.
-- [ ] In the render function, add another Text component to display our posts as raw data (don’t worry we will convert it to a list really soon).
+In `componentDidMount`, use the `fetchPosts` action that you just created.  
+Create a `mapStateToProps` function that will use the getter that we created to get the posts. (You can also avoid using `mapStateToProps` and just call the getter when you need it.  
+Connect your component to the `mapStateToProps` function.  
+In the render function, add another Text component to display our posts as raw data (don’t worry we will convert it to a list really soon).
 
 Here is what your `PostList.js` should look:
 
@@ -213,7 +213,7 @@ Upon refreshing the app you should see the posts' raw data:
 
 All of the changes above can be found in this [commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/04e82c8e8e759951b8bf7f132af05ad45edf2c77).
 
-## 8. Create Your Own Local Server in 30 sec
+## 7. Create Your Own Local Server in 30 sec
 
 This will give you a REST API you can use. It will take only 30 sec using [Json-server](https://github.com/typicode/json-server).
 
@@ -248,7 +248,7 @@ Run the fake server: `npm run fake-server`
 
 That's it, you now have your own REST API server - go to [http://localhost:3000/posts/1](http://localhost:3000/posts/1) to get your posts.
 
-## 9. Fetch Posts from the Server
+## 8. Fetch Posts from the Server
 
 In your `fetchPosts` action, fetch the posts' data from our fake server (instead of mocking it).
 
@@ -265,7 +265,7 @@ export async function fetchPosts() {
 ```
 Upon refreshing the app, it should display the posts from your server.
 
-## 10. Add a Remx Logger
+## 9. Add a Remx Logger
 
 Remx has an API for adding a logger, to enable us to log all getter/setter, `mapStateToProps` and component render calls. 
 
@@ -274,15 +274,19 @@ Just add the following lines to the `index.js` file:
 `registerLoggerForDebug(console.log); `
 
 <img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/remx-logger.png" align="center">
+  
 
-Adding the logger, we can see the **full data flow** that we currently have in our app: `mapStateToProps` with 0 posts > `PostsList` gets rendered > `setPosts` setters is called setting the posts from the server > `mapStateToProps` with the new posts > `PostsList` gets rendered again.
+Adding the logger, we can see the **full data flow** that we currently have in our app:  
+`mapStateToProps` with 0 posts > `PostsList` gets rendered > `setPosts` setters is called setting the posts from the server > `mapStateToProps` with the new posts > `PostsList` gets rendered again.
 
 That’s it, our Remx store and our own server are set, so we can continue working on our app logic (adding and deleting posts).
 
 # We are almost done
 We'll now add the remaining actions, starting with 'addPost'.
 
-## 11. Add a setter in the posts store.
+## 10. Add a Post
+
+Add a setter in the posts store:
 
 ```js
 addPost(post) {
@@ -292,7 +296,7 @@ addPost(post) {
 
 > Normally, a Javascript array's contents is modified using mutative functions like push, unshift, and splice. In our case, react-native FlatList is a pure component so we can’t mutate the state directly. Here is a good link to learn more about [Immutable Update Patterns](https://redux.js.org/recipes/structuringreducers/immutableupdatepatterns). Another option will be to use [FlatList](http://extraData) extraData prop.
 
-## 12. Add your new action in `posts.actions.js`.
+Add your new action in `posts.actions.js`:
 
 ```js
 export async function addPost(post) {
@@ -309,7 +313,7 @@ export async function addPost(post) {
 }
 ```
 
-## 12. Use the `addPost` action when save is pressed
+Use the `addPost` action when save is pressed:
 
 ```js
 onSavePressed() {
@@ -325,7 +329,7 @@ onSavePressed() {
 
 All actions described in this section are provided in this [commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/d88307d9b0eb8084957e8c571e8d3427e60853a5).
 
-## 13. Display a Post
+## 11. Display a Post
 
 It’s time to spend some time on our posts list and ViewPost screen. 
 
@@ -368,8 +372,8 @@ Use this to display it on the ViewPost screen.
 
 All actions described in this section are provided in this [commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/1cfffd6be2cb7255d6bb2d86f1b342cf47bdf46a?diff=unified).
 
-## 14. Delete a Post
-We are deleting the post from the server and then we are deleting it from our state.   
+## 12. Delete a Post
+We will delete the post from the server and then delete it from our state.   
 Again, start with your store and add a `deletePost` setter in the store:
 
 ```js
@@ -403,7 +407,7 @@ In this step, you've:
 * Learned how to work with Remx and async actions.
 * Started to implement our app features. Each feature started with creating the setter in the store > implementing the action > using it in the component.
 
-**Feel like you're up for a challenge?**
+## Feel like you're up for a challenge?
 Try implementing the following feature: from the `PostView` screen add an **Edit button** which will open a modal, in which you will be able to edit posts. Think about the following questions before you start:
 1. Should the `EditPost` screen be a pushed screen or a modal?
 2. When you update the post, would the `PostList` screen be re-rendered and updated? Why? 
