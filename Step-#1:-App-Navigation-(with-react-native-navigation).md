@@ -1,9 +1,9 @@
 - [x] **[Build Your First App](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Building-you-first-app---Intro) - intro**
 
-Every app starts with navigation. 
+Every app starts with navigation. In this section, we are going to build the skeleton of our app using [react-native-navigation](https://github.com/wix/react-native-navigation). 
 
 ## About react-native-navigation
-In this section, we are going to build the skeleton of our app using [react-native-navigation](https://github.com/wix/react-native-navigation). react-native-navigation (RNN) is an open source project created by the Wix mobile team. It is now the top open source project by Wix. As opposed to other popular JS navigation solutions for react-native, RNN is a 100% native navigation solution with a simple cross-platform JS API. 
+[react-native-navigation (RNN)](https://github.com/wix/react-native-navigation) is an open source project created by the Wix mobile team. It is now the top open source project by Wix. As opposed to other popular JS navigation solutions for react-native, RNN is a 100% native navigation solution with a simple cross-platform JS API. 
 
 This tutorial will help you learn RNN's basic functionality and feel more comfortable diving into the more complex features and API. You can view the full documentation [here](https://wix.github.io/react-native-navigation/#/).
 
