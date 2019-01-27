@@ -375,7 +375,7 @@ https://github.com/wix-playground/wix-mobile-crash-course).
 ***
 # What’s Next
 
-[Adding App Logic and State Management with Remx](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Adding-App-Logic-and-State-Management-with-Remx)
+[Adding App Logic and State Management with Remx](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%232:-App-Logic-and-State-Management-(with-Remx))
 
 
 
