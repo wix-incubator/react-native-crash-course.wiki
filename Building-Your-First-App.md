@@ -13,7 +13,7 @@ The code for the final project can be found [here](https://github.com/wix-playgr
 We will follow this workflow, step-by-step:
 
 1. [Build the **app navigation**](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%231:-Build-the-App-Navigation-(with-react-native-navigation))(with React-native-navigation)
-2. [Adding the **app business logic** and **state management**](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%232:-Add-the-App-Logic-and-State-Management-(with-Remx)) (with Remx)
+2. [Adding the **app business logic** and **state management**](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%232:-App-Logic-and-State-Management-(with-Remx))
 3. [**Style** the app](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%233:-Style-the-app-(with-react-native-ui-lib)) (with react-native-ui-lib)
 4. [Add **e2e tests**](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%234:-Add-E2E-Tests-(with-Detox)) (with Detox)
 5. [Add **unit tests**](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%235:-Add-Unit-Tests-(with-Jest)) (with Jest)
