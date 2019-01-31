@@ -11,7 +11,9 @@ To that end, we are going to:
 * Connect our `PostList` screen component to actions on the data from the store.
 
 ## About Remx
-When the Wix Mobile Team started to build the Wix App, they took a look at all of the well-known and battle-tested choices mentioned above - Redux, Mobx, Local component state, and others. They felt that a large-scale project that lots of developers from different teams will work on, needs a combination that will take only the pros from each of these methods. And So Remx was born.
+Remx is a state management library.
+
+When the Wix Mobile Team started to build the Wix App, they took a look at all of the well-known and battle-tested choices - Redux, Mobx, Local component state, and others. They felt that a large-scale project that lots of developers from different teams will work on, needs a combination that will take only the pros from each of these methods. And So Remx was born.
 
 Remx takes the redux (flux) architecture and enforces it through a short, simple, clean, strict, and easy to learn API. Almost zero boilerplate! And we think that it's time for you to fall in love with Remx. 
 
