@@ -20,8 +20,8 @@ Remx takes the redux (flux) architecture and enforces it through a short, simple
 ## Preliminaries
 * Have no idea what Flux is? Watch the following [video](https://www.youtube.com/watch?v=nYkdrAPrdcw#t=10m10s) (14 min)
 * Watch the first part (until 18:00) of [[Redux] - The Best Explanation of How it Works](https://www.youtube.com/watch?v=3sjMRS1gJys) - It might be about Redux but it's a great explanation about why we even need state management.
-* To understand why we created Remx, read this short [documentation](https://github.com/wix/remx#why) (5 min read).
 * Watch a talk by Yedidya K explaining the benefits of Remx: [Remx: The Happy Middle](https://www.youtube.com/watch?v=_hLnBlqKrIA) (21:37 min)
+* Read Remx short [documentation](https://github.com/wix/remx#why) (5 min read).
 
 # Getting Started
 ## 1. Install Remx
