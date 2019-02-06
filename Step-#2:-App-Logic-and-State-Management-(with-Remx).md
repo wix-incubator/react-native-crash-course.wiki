@@ -4,7 +4,7 @@
 
 In this section we will enable adding, displaying, and deleting a post with [Remx](https://github.com/wix/remx) - Wix's open source state management library, though you can use any state management solution you'd like (Redux, Mobx, or anything else).
 
-To that end, we are going to:
+To that end, in this step we are going to:
 
 * Create a Remx store to hold and manage all of our posts' data.
 * Write actions to hold our business logic and invoke the store's getters and setters according to our needs.
@@ -64,7 +64,7 @@ Remx API is super slim and includes only 4 functions, we will use 3 of them now 
 Any change to the state will trigger a re-render of any connected react component that should be effected from the change. So for example if you have a state with two props, A and B, and you have a connected component that is using only prop A, only changes to prop A will trigger a re-render of the component.  
 
 > **About** `remx.state(initialState)`  
-> * The `state` function takes a plain object and makes it observable.
+> * The `state` function takes a plain object and makes it observable (i.e., an object we're following its every change).
 > * The state should be defined **inside** the store, and should not be exported. 
 > * All interactions with the state should be done through **exported** getters and setters. 
 
