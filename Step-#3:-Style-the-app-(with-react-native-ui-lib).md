@@ -1,8 +1,8 @@
 - [x] [**Step #1**: App Navigation (with react-native-navigation)](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%231:-App-Navigation-(with-react-native-navigation))
-- [x] [**Step #2**: App Logic and State Management (with Remx)](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%232:-Add-the-App-Logic-and-State-Management-(with-Remx))
+- [x] [**Step #2**: App Logic and State Management (with Remx)](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%232:-App-Logic-and-State-Management-(with-Remx))
 
 ## What we're going to do
-In the previous step, we have finished working on our app logic. But let’s face it, our app looks like sh*t. In this step, we will make it look stunning with [react-native-ui-lib](https://github.com/wix/react-native-ui-lib). 
+Our app works well now but let’s face it - only we think it's beautiful. In this step, we will make our app look stunning with [react-native-ui-lib](https://github.com/wix/react-native-ui-lib). 
 
 To that end, in this step we are going to:
 - Use wrapped (with style) components from react-native-ui-lib.
