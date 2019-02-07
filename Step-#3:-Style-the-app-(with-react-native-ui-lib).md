@@ -2,10 +2,14 @@
 - [x] [**Step #2**: App Logic and State Management (with Remx)](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%232:-Add-the-App-Logic-and-State-Management-(with-Remx))
 
 ## What we're going to do
-In the previous step, we have finished working on our app logic. But let’s face it, our app looks like sh*t. In this step, we will make it look stunning with [react-native-ui-lib](https://github.com/wix/react-native-ui-lib) while experiencing some of what this library has to offer.
+In the previous step, we have finished working on our app logic. But let’s face it, our app looks like sh*t. In this step, we will make it look stunning with [react-native-ui-lib](https://github.com/wix/react-native-ui-lib). 
+
+To that end, in this step we are going to:
+- Use wrapped (with style) components from react-native-ui-lib.
+- Play with their default style.
 
 ## About react-native-ui-lib
-react-native-ui-lib is Wix's open source UI toolset & components library for React Native. It is fully maintained by the react-native-ui-lib team at Wix. 
+[react-native-ui-lib](https://github.com/wix/react-native-ui-lib) is Wix's open source UI toolset & components library for React Native. It is fully maintained by the react-native-ui-lib team at Wix. 
 
 It was designed to enable developers to build and customize their own visual language so it is not specific in any way to Wix. The Wix mobile app, for example, is using a private UI library, wix-react-native-ui-lib, as a wrapper around react-native-ui-lib. Most of the components come directly from react-native-ui-lib, and are customized to Wix's mobile app's purpose and visual language.
 
@@ -22,12 +26,12 @@ It was designed to enable developers to build and customize their own visual lan
 
 Go to your terminal and run: `npm install --save react-native-ui-lib`
 
-## 2. Wrap components 
-Since react-native-ui-lib is a **wrapper** around react-native components (i.e., it takes a normal react-native component and adds it additional capabilities and styling), change all of your components imports from **react-native** to **react-native-ui-lib**.
+## 2. Change to wrapped components 
+react-native-ui-lib is a wrapper around react-native components (i.e., it takes a normal react-native component and adds it additional capabilities and styling), change all of your components imports from **react-native** to **react-native-ui-lib**.
 
 All of the changes above can be found in this [commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/0695bd62bef51709ec9775fb6f4a0630ad82e5e2).
 
-# Centralize your components' styling 
+# Centralizing Your Components' Style  
 
 Currently, our app is styling each component *separately*. For example, our style object of the title in the `ViewPost` screen can look something like this:
 
@@ -44,15 +48,13 @@ title: {
 
 This is very bad. 
 
-> Why? We have lots of duplicated code located all around the app, and we don’t have any control over the app's style as a whole. One of the most important things about creating a visual language is to have strict rules (or "presets") of styling, which determine for example the color and typography for ALL components of a certain type. 
-Consider a large app with many developers and designers, where each of them can potentially use any style they want for each component, manually! That's too messy. Every little change, like in the size of all of our app's titles, will require getting into each screen.
+> Why? We have lots of duplicated code located all around the app, and we don’t have any control over the app's style as a whole. Consider a large app with many developers and designers, where each of them can potentially use any style they want for each component, manually! That's too messy. Every little change, like in the size of all of our app's titles, will require getting into each screen. Creating a visual language includes having strict rules (or "presets") of styling, which determine for example the color and typography for ALL components of a certain type. 
 
 Luckily, the ui-lib already comes with a set of predefined constants and presets, which define [colors](https://github.com/wix/react-native-ui-lib/blob/dec607df9c94fd37e3dc6f01b1db6847d24f1155/src/style/colorsPalette.js), [typography](https://github.com/wix/react-native-ui-lib/blob/dec607df9c/src/style/typography.js), [shadows](https://github.com/wix/react-native-ui-lib/blob/dec607df9c/src/style/shadows.js) and more. You can easily use these presets anywhere in your code. It's also very easy to [define your own presets](https://github.com/wix/react-native-ui-lib/wiki/STYLE).
 
-## 3. Start using Presets or Modifiers
+## 3. Start using the ui-lib's Presets 
 There are 2 ways to use predefined presets from the ui-lib and refactor your app to use them.
-
-**Import the presets and spread them in the style object**
+**Import the presets and spread them in the style object:**
 
 ```js
 import {Colors, Typography} from 'react-native-ui-lib';
@@ -65,7 +67,7 @@ title: {
   },
 ```
 
-**OR Use the ui-lib [modifiers](https://github.com/wix/react-native-ui-lib/wiki/MODIFIERS)**
+**OR Use the ui-lib [modifiers](https://github.com/wix/react-native-ui-lib/wiki/MODIFIERS).**
 > As stated in the preliminaries, modifiers can be used for layout, but they can also be used for styling. They're quick, readable and require less code. You can check out in the documentation which modifiers can be used on each component. 
 
 For example, this is how your `ViewPost` screen can look like (we removed the styles object completely):
@@ -101,9 +103,11 @@ export default ViewPost;
 
 All of the changes above can be found in this [commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/13d14804630120e38a1d04725cf3959c8ccc1206).
 
-## Refactoring the “Delete” Button
+# Playing with the Defaults 
 
-The [Button](https://z448401921.github.io/react-native-ui-lib/uilib-docs/public/docs/Button/) component is a good example of a simple component in the ui-lib. In the [docs](https://z448401921.github.io/react-native-ui-lib/uilib-docs/public/docs/Button/) we can read that It’s wrapping react-native TouchableOpacity component and adding multiple props that we can use. In addition to all the props that we can pass to TouchableOpacity, we can also pass multiple props as described in the docs. It also gives us a default styling that we can easily play with. Let’s refactor our “Delete” button:
+## 4. Make the “Delete” button special 
+
+The [Button](https://z448401921.github.io/react-native-ui-lib/uilib-docs/public/docs/Button/) component is a good example of a simple component in the ui-lib. You can [see](https://z448401921.github.io/react-native-ui-lib/uilib-docs/public/docs/Button/) that it wraps the react-native TouchableOpacity component and adds a bunch of props, which together comprise a default styling that you can easily play with. 
 
 ```js
 <Button
@@ -120,9 +124,9 @@ Here is how our button will look now:
 
 <img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/deleteButton.png" align="center" height="600px">
 
-## Refactoring our Text Inputs
+## 5. Make your Text Inputs float and open
 
-Let’s also use the ui-lib TextInput component to achieve a floating placeholder for the title and to open a modal for writing the post text. A good way to work with the ui-lib is to check out the example project, find out what you need and go to the code sample from the docs ([bottom of the page](https://z448401921.github.io/react-native-ui-lib/uilib-docs/public/docs/TextInput/)). Here is how our TextInputs should look like (don’t forget to import them from the ui-lib):
+Import the ui-lib's [`TextInput`](https://z448401921.github.io/react-native-ui-lib/uilib-docs/public/docs/TextInput/) component and use it to get a floating placeholder for the title and to open a modal for writing the post's text. 
 
 ```js
 <TextInput
@@ -142,11 +146,13 @@ Let’s also use the ui-lib TextInput component to achieve a floating placeholde
 />
 ```
 
+Here is how our `TextInput` fields should look like now:  
 <img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/textInputs.gif" align="center" height="600px">
 
-## Refactoring the Posts List
+## 6. Style your Posts List
 
-Our app is starting to look decent and the last thing that we need to do is to take care of the post list. We will use the ui-lib [ListItem](https://z448401921.github.io/react-native-ui-lib/uilib-docs/public/docs/ListItem/) component. Let’s update our renderItem function and give our list basic styling:
+Use the ui-lib's [ListItem](https://z448401921.github.io/react-native-ui-lib/uilib-docs/public/docs/ListItem/) component. Update your `renderItem` function to give the list some basic styling:  
+
 ```js
 ...
 
@@ -193,7 +199,6 @@ function mapStateToProps() {
 
 export default connect(mapStateToProps)(PostsList);
 
-
 const styles = StyleSheet.create({
   image: {
     width: 54,
@@ -208,34 +213,24 @@ const styles = StyleSheet.create({
 });
 ```
 
-The [ListItem](https://z448401921.github.io/react-native-ui-lib/uilib-docs/public/docs/ListItem/) component is very flexible and was design to support multiple styles, this is why the renderItem function seems a bit long. It will be great to refactor it and move it into a separated component, you can do it now, or wait for the wix-react-native-ui-lib section. As you probably remember, We talked about the fact that wix-react-native-ui-lib repo is a private repo that wraps the OS ui-lib and adds customization that is only relevant for the Wix App. For example, the api in wix-react-native-ui-lib will look something like this:
+The [ListItem](https://z448401921.github.io/react-native-ui-lib/uilib-docs/public/docs/ListItem/) component is very flexible and was designed to support various styles, this is why the `renderItem` function seems a bit long. You can move it into a separated component.
 
-```js
-<WixListItem 
-  title={post.title} 
-  subtitle={post.text} 
-  thumbnail={{uri: post.img}}
-/>
-```
+All of the changes above can be found in this [commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/40a676203546bba1b4c0890616457d3af814f029).
 
-Under the hood, it’s using ListItem from the OS ui-lib and applying styling that is only relevant for Wix App.
+## Quick Recap
+Up until now:
+- You refactored your app's components to have a **consistent style**.
+- You got familiar with a few **react-native-ui-lib components, presets, and modifyers**, and can now go ahead and explore it further to give the app your own look.
 
-[commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/40a676203546bba1b4c0890616457d3af814f029)
-
-## Summary and Recap
-In this section, we used react-native-ui-lib to redesign our app. We talked about why it’s important to have a strict and consistent design, We got familiar with the ui-lib presets, used modifiers, and refactor our app to use ui-lib components. This is how our app looks like now:
+This is how our app looks like now:
 
 <img src="https://github.com/wix-playground/wix-mobile-crash-course/blob/master/assets/finalApp.gif" align="center" height="600px">
 
-Bear in mind that we only used a very small portion of what this powerful library gives us, but I hope that now you will feel more familiar with the library and it’s docs and could explore the features that it offers on your own. Take your time and play with it a little bit and try to give the app your own look.
+# What’s Next
 
------
+We built an entire app without any Tests!!! Don’t tell Uncle Bob and let’s add some tests ASAP.  
 
-## What’s Next
-
-We built an entire app without any Tests!!! Don’t tell uncle bob and let’s add some tests ASAP
-
-* [Step #4: Add E2E Tests (with Detox)](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%234:-Add-E2E-Tests-(with-Detox))
+- [**Step #4**: Add E2E Tests (with Detox)](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%234:-Add-E2E-Tests-(with-Detox))
 
 
 
