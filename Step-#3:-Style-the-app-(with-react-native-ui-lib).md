@@ -4,7 +4,7 @@
 ## What we're going to do
 Our app works well now but let’s face it - only we think it's beautiful. In this step, we will make our app look stunning with [react-native-ui-lib](https://github.com/wix/react-native-ui-lib). 
 
-To that end, in this step we are going to:
+To that end, we are going to:
 - Use wrapped (with style) components from react-native-ui-lib.
 - Play with their default style.
 
