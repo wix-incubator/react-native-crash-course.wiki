@@ -215,6 +215,15 @@ const styles = StyleSheet.create({
 
 The [ListItem](https://z448401921.github.io/react-native-ui-lib/uilib-docs/public/docs/ListItem/) component is very flexible and was designed to support various styles, this is why the `renderItem` function seems a bit long. You can move it into a separated component.
 
+As mentioned, the wix-react-native-ui-lib uses `ListItem` from the ui-lib and applies styling relevant only for the Wix App. So its API will look something like this:
+```js
+<WixListItem 
+  title={post.title} 
+  subtitle={post.text} 
+  thumbnail={{uri: post.img}}
+/>
+```
+
 All of the changes above can be found in this [commit](https://github.com/wix-playground/wix-mobile-crash-course/commit/40a676203546bba1b4c0890616457d3af814f029).
 
 ## Quick Recap
