@@ -18,7 +18,9 @@ It was designed to enable developers to build and customize their own visual lan
 ## Preliminaries
 1. Follow [these steps](https://github.com/wix/react-native-ui-lib/wiki/SETUP) to run the **ui-lib demo project** and play with it for a bit. Go over the **Presets**, check out the **components and inputs screen**, as well as the **lists** and view the **Apple music example**. 
 1. Read this article about **layout modifiers**: [Easy Layouting with React Native](https://medium.com/the-react-native-log/easy-layouting-with-react-native-b96c4c6fae7) (10 min)
-1. Make sure to save [react-native-ui-lib docs](https://z448401921.github.io/react-native-ui-lib/uilib-docs/public/docs/) in your bookmarks.
+
+### Useful links
+* Make sure to save [react-native-ui-lib docs](https://z448401921.github.io/react-native-ui-lib/uilib-docs/public/docs/) in your bookmarks.
 
 # Getting Started
 
