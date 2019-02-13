@@ -27,13 +27,13 @@ As you saw in the previous step we used Detox for writing our E2E tests. E2E tes
 
 ### Component tests  
 
-Well… up until this day there is an argument between different teams at Wix Mobile about whether we should do component testing or not. Component testing should test our **React components**. 
+Well… up to this day there is an argument between different teams at Wix Mobile about whether we should do component testing or not. Component testing should test our **React components**. 
 
 If you come from a web background you are probably familiar with component testing and you've probably used frameworks like Enzyme to test your components. The problem is that on the web we have jsdom, and on react-native, we are running our app on a real device. There are a couple of options to write component testing in react-native like [Enzyme-Drivers](https://github.com/wix/enzyme-drivers) or [Jest for React Native](https://jestjs.io/docs/en/tutorial-react-native), but some would argue that they are not really testing anything because they are using shallow rendering.  If you want to read more about this topic we recommend [this great post](https://medium.com/@niryo/introducing-kompot-b2946243d322) by Nir Yosef.
 
-So, in conclusion, we agreed to disagree and some teams at Wix write component tests and some don’t. 
+So, in conclusion, we agreed to disagree and so some teams at Wix write component tests and some don’t. 
 
-How can you fill the missing gap? We write more E2E and unit tests. The best practice in react-native is to extract as much logic as possible from the component into a separate file (“presenter/”service”/”helper”). If the component is very slim and clean and uses a presenter for all the logic, we will be able to test the logic separately with unit tests.
+How do we fill the missing gap? We write more E2E and unit tests. The best practice in react-native is to extract as much logic as possible from the component into a separate file (“presenter/”service”/”helper”). If the component is very slim and clean and uses a presenter for all the logic, we will be able to test the logic separately with unit tests.
 
 In addition, we started working with a new utility library called “[Kompot](https://github.com/wix-incubator/Kompot)” which uses detox to test components. It is somewhere in the middle between component testing and E2E tests.
 
