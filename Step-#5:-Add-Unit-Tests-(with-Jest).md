@@ -41,7 +41,10 @@ In addition, we started working with a new utility library called “[Kompot](ht
 
 1. Watch this crazy playlist by MPJ: [Unit testing in Javascript](https://www.youtube.com/playlist?list=PL0zVEGEvSaeF_zoW9o66wa_UCNE3a7BEr)
 1. Read the Jest docs about [using Matchers](https://jestjs.io/docs/en/using-matchers), [testing asynchronous code](https://jestjs.io/docs/en/asynchronous), and [mock functions](https://jestjs.io/docs/en/mock-functions)
-1. Bookmark Jest's API reference for [Expect](https://jestjs.io/docs/en/expect), [Mock Functions](https://jestjs.io/docs/en/expect) and [The Jest Object](https://jestjs.io/docs/en/expect)
+
+### Usful Links
+* Bookmark Jest's API reference for [Expect](https://jestjs.io/docs/en/expect), [Mock Functions](https://jestjs.io/docs/en/expect) and [The Jest Object](https://jestjs.io/docs/en/expect)
+
 
 # Getting Started
 
