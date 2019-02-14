@@ -21,6 +21,9 @@ The most difficult part of automated testing of mobile apps, is the tip of the t
 - Detox uses **Matchers** to find UI elements in your app, **Actions** to emulate the user interaction with those elements, and **Expectations** to verify values on those elements. Read the following section from Detox docs: [Matchers](https://github.com/wix/Detox/blob/master/docs/APIRef.Matchers.md), [Actions](https://github.com/wix/Detox/blob/master/docs/APIRef.ActionsOnElement.md), [Expectations](https://github.com/wix/Detox/blob/master/docs/APIRef.Expect.md). (15 min)
 - Read the following tutorial: [How to Test your React Native App Like a Real User by Elad Bogomolny](https://medium.com/@bogomolnyelad/how-to-test-your-react-native-app-like-a-real-user-ecfc72e9b6bc).
 
+### Useful Links
+* [Detox Documentation](https://github.com/wix/detox/blob/master/docs/README.md)
+
 # Getting Started
 
 ## 1. Install Detox 
