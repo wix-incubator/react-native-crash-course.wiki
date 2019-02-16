@@ -7,6 +7,7 @@
 * [Higher Order component](https://reactjs.org/docs/higher-order-components.html)
 * [Virtual Dom](https://reactjs.org/docs/faq-internals.html#what-is-the-virtual-dom)
 * [Reconciliation](https://reactjs.org/docs/reconciliation.html)
+* [Hooks - new](https://reactjs.org/docs/hooks-intro.html)
 * [Quiz](https://goo.gl/forms/patln8QNQAXrpzh93)
 
 ## React Native
