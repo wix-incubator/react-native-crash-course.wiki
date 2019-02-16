@@ -111,7 +111,7 @@ In order to run the application in mobile device we need to have iOS and Android
 
 ### iOS
 Xcode is a must when you want to run iOS application.
-Currently, we are running on Xcode version 9.3.1 (we will update to 10.1 very soon)
+Currently, we are running on Xcode version 9.4.1 (we will update to 10.1 very soon)
 Download and Install [Xcode](https://developer.apple.com/download/more/).
 
 ### Android
