@@ -4,7 +4,7 @@
 - [x] [**Step #4**: Add E2E Tests (with Detox)](https://github.com/wix-playground/wix-mobile-crash-course/wiki/Step-%234:-Add-E2E-Tests-(with-Detox))
 
 ## What we're going to do
-So let’s talk about the elephant in the room… Up until now we didn’t follow TDD. The reason is that it’s hard to write TDD if it's new to you, while you're learning a new framework. It’s a skill and it’s something that takes time to learn and get used to. But we're rectifying that now.
+So let’s talk about the elephant in the room… Up until now we didn’t follow TDD. The reason is that it’s hard to write TDD if it's new to you, while you're learning a new framework. It’s a skill and it’s something that takes time to learn and get used to. Better late than never, right?
 
 In this step we are going to: 
 * Add unit tests to our app using [Jest](https://jestjs.io/), which is our preferred tool for writing unit tests.
@@ -42,7 +42,7 @@ In addition, we started working with a new utility library called “[Kompot](ht
 1. Watch this crazy playlist by MPJ: [Unit testing in Javascript](https://www.youtube.com/playlist?list=PL0zVEGEvSaeF_zoW9o66wa_UCNE3a7BEr)
 1. Read the Jest docs about [using Matchers](https://jestjs.io/docs/en/using-matchers), [testing asynchronous code](https://jestjs.io/docs/en/asynchronous), and [mock functions](https://jestjs.io/docs/en/mock-functions)
 
-### Usful Links
+### Useful Links
 * Bookmark Jest's API reference for [Expect](https://jestjs.io/docs/en/expect), [Mock Functions](https://jestjs.io/docs/en/expect) and [The Jest Object](https://jestjs.io/docs/en/expect)
 
 
@@ -56,7 +56,7 @@ You can follow this [Jest Getting Started guid](https://jestjs.io/docs/en/gettin
 > * [Jest react native example](https://github.com/facebook/jest/blob/master/examples/react-native/.babelrc.js)
 > * [Our final project](https://github.com/wix-playground/wix-mobile-crash-course/blob/master/jest.config.js)
 
-You should now have your first passing test (as described in Jest guide).
+You should now have your first passing test (as described in the Jest guide).
 
 A couple of tips:
 * Run `jest --watch` to get instant feedback for every change you make in your code. The "Jest Watch" mode also enables you to specify the name or path to a file if you want to focus on a specific set of tests.
@@ -65,7 +65,7 @@ A couple of tips:
 
 # Let the Testing Begin!
 
-## 2. Write unit tests for our Remx store.
+## 2. Write unit tests for your Remx store
 
 Next to `posts.store.js` create a new file `posts.store.test.js` and add the following tests:
 
@@ -94,11 +94,11 @@ A couple of hints:
 
 * Do we actually need to test the store if it’s a unit test? Or do we just need to mock the store and make sure that the correct getters and setters are called?
 * How do we mock our api file? Check out `mockResolvedValue` in Jest Api.
-* If you are having any trouble, you can take a look at the final tests in [here](https://github.com/wix-playground/wix-mobile-crash-course/blob/master/src/posts/posts.actions.test.js)
+* If you are having any trouble, you can take a look at the final tests in [here](https://github.com/wix-playground/wix-mobile-crash-course/blob/master/src/posts/posts.actions.test.js).
 
 ## 4. Refactor `AddPost.js` 
 
-Your next task is to refactor `AddPost.js` and extract both `onChangeTitle` and `onChangeText` into a separate `AddPost.presenter.js` file. Try to do it TDD style. 
+Your next task is to refactor `AddPost.js` and extract both `onChangeTitle` and `onChangeText` into a separate `AddPost.presenter.js` file. Try to do it TDD-style. 
 
 You can use this as your starting point:
 
